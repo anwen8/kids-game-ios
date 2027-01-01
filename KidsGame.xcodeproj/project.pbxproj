@@ -137,7 +137,7 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin XCBuildConfiguration section */
-		G10000000000000000000001 /* Debug */ = {
+		610000000000000000000001 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -146,7 +146,7 @@
 			};
 			name = Debug;
 		};
-		G10000000000000000000002 /* Release */ = {
+		610000000000000000000002 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
@@ -155,7 +155,7 @@
 			};
 			name = Release;
 		};
-		G10000000000000000000003 /* Debug */ = {
+		610000000000000000000003 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -181,7 +181,7 @@
 			};
 			name = Debug;
 		};
-		G10000000000000000000004 /* Release */ = {
+		610000000000000000000004 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -213,8 +213,8 @@
 		F10000000000000000000001 /* Build configuration list for PBXProject "KidsGame" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				G10000000000000000000001 /* Debug */,
-				G10000000000000000000002 /* Release */,
+				610000000000000000000001 /* Debug */,
+				610000000000000000000002 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
@@ -222,8 +222,8 @@
 		F10000000000000000000002 /* Build configuration list for PBXNativeTarget "KidsGame" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
-				G10000000000000000000003 /* Debug */,
-				G10000000000000000000004 /* Release */,
+				610000000000000000000003 /* Debug */,
+				610000000000000000000004 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
