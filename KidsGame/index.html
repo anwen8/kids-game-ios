@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
-<title>3岁儿童益智游戏</title>
+<title>5岁儿童益智游戏</title>
 
 
 
@@ -29,7 +29,7 @@
   .app{max-width:1020px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column;padding:14px clamp(14px,3vw,32px) 18px}
 
   /* ---------- top bar ---------- */
-  .topbar{display:flex;align-items:center;gap:12px;min-height:58px}
+  .topbar{display:flex;align-items:center;gap:10px;min-height:58px}
   .pill{
     min-height:54px;min-width:54px;padding:8px 20px;border-radius:999px;
     border:3px solid #3a2e4f;background:#fff;font-size:21px;font-weight:800;color:#3a2e4f;
@@ -37,7 +37,9 @@
   }
   .pill:active{transform:translateY(3px);box-shadow:0 1px 0 #3a2e4f}
   .pill.icon-only{padding:8px 12px;font-size:26px}
-  .mode-label{flex:1;text-align:center;font-family:"ZCOOL KuaiLe","PingFang SC",sans-serif;font-size:clamp(22px,4.5vw,32px);letter-spacing:2px;color:#5b4a8a}
+  .pill.star-pill{background:#fff8db;min-width:0;padding:8px 16px;color:#e69c00}
+  .pill.star-pill.bump-star{animation:bump .45s ease}
+  .mode-label{flex:1;min-width:0;white-space:nowrap;text-align:center;font-family:"ZCOOL KuaiLe","PingFang SC",sans-serif;font-size:clamp(22px,4.5vw,32px);letter-spacing:2px;color:#5b4a8a}
   .hidden{display:none!important}
 
   .view{display:none;flex:1;flex-direction:column;min-height:0}
@@ -48,8 +50,9 @@
   .hello h1{font-family:"ZCOOL KuaiLe","PingFang SC",sans-serif;font-weight:400;font-size:clamp(38px,8vw,62px);margin:0;color:#3a2e4f;letter-spacing:3px}
   .hello h1 .c1{color:#ff5a5a}.hello h1 .c2{color:#f5a623}.hello h1 .c3{color:#4d96ff}.hello h1 .c4{color:#3fae5a}
   .hello p{margin:4px 0 0;font-size:clamp(17px,3.5vw,21px);font-weight:700;color:#6b5b95}
-  .cards{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,3vw,28px);align-content:center;padding:20px 0 8px}
+  .cards{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,3vw,28px);align-content:center;padding:20px 0 8px}
   .card{
+    min-width:0;overflow:hidden;
     border:4px solid #3a2e4f;border-radius:34px;padding:22px 14px 20px;text-align:center;color:#3a2e4f;
     box-shadow:0 8px 0 #3a2e4f;transition:transform .15s;
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:238px;
@@ -68,50 +71,49 @@
   .silhouette{filter:brightness(0);opacity:.72}
   .card .animals{font-size:56px;line-height:1;letter-spacing:-6px}
   .card .nums{display:flex;gap:8px}
-  .card .nums span{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:900;color:#fff;border:3px solid #3a2e4f}
+  .card .nums span{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:900;color:#fff;border:3px solid #3a2e4f}
   .bob{animation:bob 2.2s ease-in-out infinite}
-  .bob.d1{animation-delay:.25s}.bob.d2{animation-delay:.5s}
+  .bob.d1{animation-delay:.25s}.bob.d2{animation-delay:.5s}.bob.d3{animation-delay:.75s}
   @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 
   /* ---------- shared game bits ---------- */
   .prompt{
-    display:flex;align-items:center;justify-content:center;gap:14px;text-align:center;
-    font-family:"ZCOOL KuaiLe","PingFang SC",sans-serif;font-size:clamp(28px,6vw,44px);letter-spacing:2px;
+    display:flex;align-items:center;justify-content:center;gap:12px;text-align:center;
+    font-family:"ZCOOL KuaiLe","PingFang SC",sans-serif;font-size:clamp(26px,5.5vw,42px);letter-spacing:2px;
     margin:8px 0 4px;min-height:64px;flex-wrap:wrap;
   }
-  .prompt .target-word{padding:2px 18px;border-radius:999px;background:#fff;border:3px solid #3a2e4f;box-shadow:0 4px 0 #3a2e4f}
+  .prompt .target-word{padding:2px 18px;border-radius:999px;background:#fff;border:3px solid #3a2e4f;box-shadow:0 4px 0 #3a2e4f;white-space:nowrap}
   .speak-btn{
     width:60px;height:60px;flex:none;border-radius:50%;border:3px solid #3a2e4f;background:#ffd93d;
     font-size:28px;box-shadow:0 4px 0 #3a2e4f;display:grid;place-items:center;
   }
   .speak-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #3a2e4f}
-  .message{min-height:40px;text-align:center;font-size:clamp(20px,4.5vw,26px);font-weight:900;color:#3fae5a}
+  .message{min-height:40px;text-align:center;font-size:clamp(19px,4.2vw,25px);font-weight:900;color:#3fae5a;padding:0 6px}
   .message.gentle{color:#f08c00}
-  .stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;min-height:0;padding:6px 0}
-  .controls{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;padding-top:8px}
+  .stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:0;padding:6px 0}
+  .controls{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding-top:8px}
   .big-btn{
-    min-height:66px;padding:10px 34px;border-radius:999px;border:3px solid #3a2e4f;
-    font-family:"ZCOOL KuaiLe","PingFang SC",sans-serif;font-size:26px;letter-spacing:2px;color:#fff;
+    min-height:66px;padding:10px 30px;border-radius:999px;border:3px solid #3a2e4f;
+    font-family:"ZCOOL KuaiLe","PingFang SC",sans-serif;font-size:25px;letter-spacing:2px;color:#fff;
     background:#ff5a5a;box-shadow:0 6px 0 #3a2e4f;
   }
   .big-btn:active{transform:translateY(4px);box-shadow:0 2px 0 #3a2e4f}
-  .big-btn.blue{background:#4d96ff}.big-btn.green{background:#3fae5a}.big-btn.orange{background:#ff8c42}
+  .big-btn.blue{background:#4d96ff}.big-btn.green{background:#3fae5a}.big-btn.orange{background:#ff8c42}.big-btn.purple{background:#9b5de5}
   .big-btn.ghost{background:#fff;color:#3a2e4f}
   .big-btn[hidden]{display:none}
 
-  /* ---------- match ---------- */
-  .target-box{
-    width:clamp(130px,30vmin,180px);height:clamp(130px,30vmin,180px);
-    background:#fff;border:4px dashed #b9a8e8;border-radius:36px;display:grid;place-items:center;
-    box-shadow:inset 0 0 0 6px #f3efff;
-  }
-  .target-box svg{width:78%;height:78%}
+  /* ---------- options (match / feed / shadow) ---------- */
   .options{display:flex;gap:clamp(14px,4vw,34px);justify-content:center;flex-wrap:wrap}
+  .options.four{display:grid;grid-template-columns:repeat(2,auto);gap:clamp(12px,3vw,26px);justify-content:center}
+  @media (min-width:780px){
+    .options.four{grid-template-columns:repeat(4,auto)}
+  }
   .option{
     width:clamp(104px,26vmin,160px);height:clamp(104px,26vmin,160px);
     background:#fff;border:4px solid #3a2e4f;border-radius:32px;box-shadow:0 7px 0 #3a2e4f;
     display:grid;place-items:center;padding:14px;transition:transform .15s;
   }
+  .options.four .option{width:clamp(96px,34vw,132px);height:clamp(96px,34vw,132px)}
   .option svg{width:100%;height:100%;pointer-events:none}
   .option:active{transform:translateY(4px);box-shadow:0 3px 0 #3a2e4f}
   .option.correct{background:#d9fbe3;border-color:#2f9e4f;box-shadow:0 7px 0 #2f9e4f;animation:pop .55s ease}
@@ -121,40 +123,40 @@
 
   /* ---------- count ---------- */
   .meadow{
-    width:min(720px,100%);min-height:clamp(200px,38vmin,300px);
+    width:min(760px,100%);min-height:clamp(220px,42vmin,320px);
     background:linear-gradient(180deg,#bdeaff 0 62%,#a7e8a0 62% 100%);
     border:4px solid #3a2e4f;border-radius:36px;box-shadow:0 7px 0 rgba(58,46,79,.55);
-    display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;padding:20px 14px;position:relative;overflow:hidden;
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;padding:18px 12px;position:relative;overflow:hidden;
   }
   .meadow::before{content:"☁️";position:absolute;top:8px;left:16px;font-size:34px;opacity:.9}
   .meadow::after{content:"🌼 🌷 🌼";position:absolute;bottom:6px;right:14px;font-size:20px;letter-spacing:6px}
   .animal{
-    position:relative;width:clamp(92px,22vmin,128px);height:clamp(92px,22vmin,128px);
-    border:none;background:transparent;font-size:clamp(62px,15vmin,92px);line-height:1;
+    position:relative;width:clamp(70px,17vmin,104px);height:clamp(70px,17vmin,104px);
+    border:none;background:transparent;font-size:clamp(48px,12vmin,76px);line-height:1;
     display:grid;place-items:center;border-radius:28px;padding:0;
   }
   .animal .badge{
-    position:absolute;top:0;right:0;width:42px;height:42px;border-radius:50%;
-    background:#ff5a5a;color:#fff;border:3px solid #fff;font-size:24px;font-weight:900;
+    position:absolute;top:0;right:0;width:36px;height:36px;border-radius:50%;
+    background:#ff5a5a;color:#fff;border:3px solid #fff;font-size:21px;font-weight:900;
     display:none;place-items:center;box-shadow:0 3px 6px rgba(0,0,0,.25);font-family:"ZCOOL KuaiLe",sans-serif;
   }
   .animal.counted .badge{display:grid}
   .animal.jump{animation:jump .5s ease}
+  .animal.wiggle{animation:wiggle .45s ease}
   @keyframes jump{0%{transform:translateY(0) scale(1)}40%{transform:translateY(-22px) scale(1.12)}100%{transform:translateY(0) scale(1)}}
-  .count-display{display:flex;align-items:center;gap:16px;min-height:84px}
+  .count-display{display:flex;align-items:center;gap:16px;min-height:80px}
   .big-number{
-    width:84px;height:84px;border-radius:50%;background:#fff;border:4px solid #3a2e4f;box-shadow:0 5px 0 #3a2e4f;
-    display:grid;place-items:center;font-family:"ZCOOL KuaiLe",sans-serif;font-size:52px;color:#ff5a5a;
+    width:80px;height:80px;border-radius:50%;background:#fff;border:4px solid #3a2e4f;box-shadow:0 5px 0 #3a2e4f;
+    display:grid;place-items:center;font-family:"ZCOOL KuaiLe",sans-serif;font-size:50px;color:#ff5a5a;
   }
   .big-number.bump{animation:bump .4s ease}
   @keyframes bump{40%{transform:scale(1.22) rotate(-4deg)}}
-  .paws{font-size:26px;letter-spacing:8px;color:#c9bde8}
-  .paws .on{color:#ff8fab}
-  .num-options{display:flex;gap:clamp(14px,4vw,30px);justify-content:center}
+  .paws{font-size:24px;letter-spacing:6px;color:#ff8fab;min-width:24px;text-align:right}
+  .num-options{display:flex;gap:clamp(12px,3.5vw,26px);justify-content:center;flex-wrap:wrap}
   .num-btn{
-    width:clamp(88px,20vmin,120px);height:clamp(88px,20vmin,120px);border-radius:50%;
+    width:clamp(68px,19vw,104px);height:clamp(68px,19vw,104px);border-radius:50%;
     border:4px solid #3a2e4f;box-shadow:0 7px 0 #3a2e4f;color:#fff;
-    font-family:"ZCOOL KuaiLe",sans-serif;font-size:clamp(46px,10vmin,64px);display:grid;place-items:center;
+    font-family:"ZCOOL KuaiLe",sans-serif;font-size:clamp(36px,9vw,56px);display:grid;place-items:center;
   }
   .num-btn:active{transform:translateY(4px);box-shadow:0 3px 0 #3a2e4f}
   .num-btn.correct{background:#3fae5a!important;animation:pop .55s ease}
@@ -175,17 +177,21 @@
   }
   .cell svg{width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 2px 1px rgba(58,46,79,.25))}
   .cell.placed{border-color:transparent;background:transparent}
+  .cell.ghost{border:2.5px dashed #ff8c42;background:rgba(255,255,255,.6)}
+  .cell.ghost svg{opacity:.32;filter:grayscale(.35)}
+  .cell.placed.correct-cell{border:2.5px solid #3fae5a;background:rgba(255,255,255,.4)}
   .cell.drop-pop{animation:dropPop .35s ease}
+  .cell.wiggle{animation:wiggle .45s ease}
   @keyframes dropPop{0%{transform:scale(1.35)}100%{transform:scale(1)}}
-  .palette{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;padding-top:14px}
+  .palette{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;padding-top:14px}
   .tile-btn{
-    width:clamp(58px,14vmin,76px);height:clamp(58px,14vmin,76px);border-radius:18px;
+    width:clamp(52px,12.5vmin,70px);height:clamp(52px,12.5vmin,70px);border-radius:18px;
     border:3.5px solid #c9bde8;background:#fff;padding:6px;display:grid;place-items:center;
-    box-shadow:0 4px 0 #c9bde8;font-size:30px;
+    box-shadow:0 4px 0 #c9bde8;font-size:28px;
   }
   .tile-btn svg{width:100%;height:100%;pointer-events:none}
   .tile-btn.selected{border-color:#3a2e4f;box-shadow:0 5px 0 #3a2e4f;transform:translateY(-5px) scale(1.08);background:#fff8db}
-  .castle-hint{text-align:center;font-size:18px;font-weight:800;color:#6b5b95;margin-top:10px}
+  .castle-hint{text-align:center;font-size:17px;font-weight:800;color:#6b5b95;margin-top:10px}
 
   /* ---------- bubble ---------- */
   .bubble-field{
@@ -198,26 +204,32 @@
     position:absolute;bottom:-140px;border-radius:50%;border:3px solid rgba(255,255,255,.9);
     padding:0;animation:rise linear forwards;display:grid;place-items:center;
     box-shadow:inset -8px -10px 18px rgba(255,255,255,.35),inset 8px 10px 18px rgba(255,255,255,.55);
+    transition:scale .15s ease,filter .15s ease;
   }
+  .bubble.wrong{scale:.86;filter:saturate(.35);border-color:#ff5a5a}
   .bubble::after{content:"";position:absolute;top:15%;left:17%;width:27%;height:18%;border-radius:50%;background:rgba(255,255,255,.85);transform:rotate(-24deg)}
   .bubble .face{pointer-events:none;line-height:1}
   @keyframes rise{to{transform:translateY(var(--rise,-680px))}}
   .burst{position:absolute;font-size:46px;pointer-events:none;z-index:3;animation:burstPop .6s ease both}
   @keyframes burstPop{0%{transform:translate(-50%,-50%) scale(.4);opacity:1}100%{transform:translate(-50%,-95%) scale(1.5);opacity:0}}
   .pop-count{
-    min-height:66px;padding:10px 30px;border-radius:999px;border:3px solid #3a2e4f;background:#fff;
-    font-family:"ZCOOL KuaiLe","PingFang SC",sans-serif;font-size:28px;letter-spacing:2px;color:#ff5a8a;
+    min-height:66px;padding:10px 26px;border-radius:999px;border:3px solid #3a2e4f;background:#fff;
+    font-family:"ZCOOL KuaiLe","PingFang SC",sans-serif;font-size:27px;letter-spacing:2px;color:#ff5a8a;
     box-shadow:0 6px 0 #3a2e4f;display:inline-flex;align-items:center;gap:8px;
   }
+  .pop-count.target-chip{color:#3a2e4f;font-size:24px;padding:10px 22px}
+  .target-chip .dot{width:27px;height:27px;flex:none;border-radius:50%;border:3px solid #3a2e4f;display:inline-block}
 
   /* ---------- feed & shadow ---------- */
   .big-animal{
-    font-size:clamp(104px,27vmin,164px);line-height:1.15;background:#fff;
-    border:4px solid #3a2e4f;border-radius:40px;box-shadow:0 7px 0 #3a2e4f;padding:8px 36px;
+    font-size:clamp(88px,22vmin,140px);line-height:1.15;background:#fff;
+    border:4px solid #3a2e4f;border-radius:40px;box-shadow:0 7px 0 #3a2e4f;padding:6px 34px;
   }
+  .big-animal span{display:inline-block}
   .big-animal.happy{animation:jump .6s ease 2}
-  .option.emoji-btn{font-size:clamp(62px,15vmin,92px);line-height:1}
-  .option .sil{filter:brightness(0);opacity:.72}
+  .flip{transform:scaleX(-1)}
+  .option.emoji-btn{font-size:clamp(54px,13vmin,82px);line-height:1}
+  .option .sil{filter:brightness(0);opacity:.72;display:inline-block}
   .option.correct .sil{filter:none;opacity:1}
 
   /* ---------- celebration ---------- */
@@ -226,27 +238,32 @@
   }
   .celebrate.show{display:grid}
   .celebrate .word{
-    font-family:"ZCOOL KuaiLe","PingFang SC",sans-serif;font-size:clamp(52px,13vw,96px);color:#ff5a5a;
+    font-family:"ZCOOL KuaiLe","PingFang SC",sans-serif;font-size:clamp(48px,12vw,92px);color:#ff5a5a;
     text-shadow:3px 3px 0 #ffd93d,-2px -2px 0 #fff,0 6px 18px rgba(0,0,0,.18);letter-spacing:4px;
-    animation:celebratePop 1.3s ease both;
+    animation:celebratePop 1.3s ease both;text-align:center;padding:0 12px;
   }
   @keyframes celebratePop{0%{transform:scale(.3) rotate(-8deg);opacity:0}35%{transform:scale(1.15) rotate(3deg);opacity:1}60%{transform:scale(1)}85%{opacity:1}100%{transform:scale(1.05) translateY(-16px);opacity:0}}
   .confetti{position:fixed;top:-40px;z-index:49;pointer-events:none;animation:fall linear both}
   @keyframes fall{to{transform:translateY(112vh) rotate(560deg);opacity:.9}}
 
   @media (max-width:680px){
-    .cards{grid-template-columns:repeat(2,1fr);align-content:start;gap:14px;padding-top:14px}
+    .cards{grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:14px;padding-top:14px}
     .card{min-height:198px;padding:16px 10px 14px;gap:6px}
     .card .art{height:86px;width:100%;overflow:hidden}
     .card .name{font-size:25px}
     .card .sub{font-size:14px}
-    .card.match .art svg{width:40px;height:40px}
+    .card.match .art svg{width:36px;height:36px}
     .card.castle .art svg{width:118px;height:auto}
-    .card .animals{font-size:34px;white-space:nowrap;letter-spacing:0}
-    .card .nums span{width:30px;height:30px;font-size:17px}
+    .card .animals{font-size:29px;white-space:nowrap;letter-spacing:-3px}
+    .card .nums span{width:32px;height:32px;font-size:16px}
     .hello h1{font-size:40px}
-    .pill{padding:8px 14px;font-size:19px}
-    .mode-label{font-size:22px}
+    .pill{padding:8px 13px;font-size:18px;min-height:50px}
+    .pill.star-pill{padding:8px 12px}
+    .pill.icon-only{font-size:23px;padding:8px 10px}
+    .mode-label{font-size:18px;letter-spacing:0}
+    .big-btn{font-size:22px;padding:9px 20px;min-height:60px}
+    .pop-count{font-size:23px;padding:8px 20px;min-height:60px}
+    .pop-count.target-chip{font-size:21px;padding:8px 16px}
   }
   @media (prefers-reduced-motion:reduce){
     .bob,.celebrate .word{animation:none}
@@ -259,6 +276,7 @@
   <div class="topbar">
     <button class="pill hidden" id="homeBtn" aria-label="回首页">🏠 回家</button>
     <div class="mode-label" id="modeLabel"></div>
+    <div class="pill star-pill" id="starPill" aria-label="得到的星星数量">⭐ <span id="starCount">0</span></div>
     <button class="pill icon-only" id="soundBtn" aria-label="声音开关">🔊</button>
   </div>
 
@@ -266,35 +284,36 @@
   <section class="view active" id="view-home">
     <div class="hello">
       <h1><span class="c1">选</span><span class="c2">一</span><span class="c3">个</span><span class="c4">玩</span>吧！</h1>
-      <p>点一点大图，就能开始玩啦</p>
+      <p>挑战升级啦，动动小脑筋，赢星星 ⭐</p>
     </div>
     <div class="cards">
       <button class="card match" data-go="match" aria-label="颜色形状配对">
         <span class="art" aria-hidden="true">
-          <span class="bob" data-shape="circle" data-color="#ff5a5a" data-size="74"></span>
-          <span class="bob d1" data-shape="star" data-color="#ffc93c" data-size="84"></span>
-          <span class="bob d2" data-shape="square" data-color="#4d96ff" data-size="70"></span>
+          <span class="bob" data-shape="circle" data-color="#ff5a5a" data-size="58"></span>
+          <span class="bob d1" data-shape="star" data-color="#ffc93c" data-size="66"></span>
+          <span class="bob d2" data-shape="diamond" data-color="#22b8cf" data-size="58"></span>
+          <span class="bob d3" data-shape="heart" data-color="#ff70a6" data-size="56"></span>
         </span>
         <span>
           <span class="name">颜色形状</span><br>
-          <span class="sub">找一找，一样的在哪里</span>
+          <span class="sub">颜色和形状一起找</span>
         </span>
       </button>
       <button class="card count" data-go="count" aria-label="数数小动物">
         <span class="art" aria-hidden="true" style="flex-direction:column;gap:8px">
-          <span class="animals">🐰🐤🐷</span>
-          <span class="nums"><span style="background:#ff5a5a">1</span><span style="background:#f5a623">2</span><span style="background:#4d96ff">3</span></span>
+          <span class="animals">🐰🐤🐷🐸</span>
+          <span class="nums"><span style="background:#ff5a5a">8</span><span style="background:#f5a623">9</span><span style="background:#4d96ff">10</span></span>
         </span>
         <span>
           <span class="name">数小动物</span><br>
-          <span class="sub">点一只，数一个</span>
+          <span class="sub">在一群动物里数一数</span>
         </span>
       </button>
       <button class="card castle" data-go="castle" aria-label="磁力片搭城堡">
         <span class="art" aria-hidden="true" id="castleArt"></span>
         <span>
           <span class="name">搭城堡</span><br>
-          <span class="sub">彩色磁力片，随便搭</span>
+          <span class="sub">照着影子搭一搭</span>
         </span>
       </button>
       <button class="card bubble-card" data-go="bubble" aria-label="戳泡泡">
@@ -305,7 +324,7 @@
         </span>
         <span>
           <span class="name">戳泡泡</span><br>
-          <span class="sub">点一点，啪！破啦</span>
+          <span class="sub">只戳对颜色的泡泡</span>
         </span>
       </button>
       <button class="card feed" data-go="feed" aria-label="喂小动物">
@@ -314,7 +333,7 @@
         </span>
         <span>
           <span class="name">喂小动物</span><br>
-          <span class="sub">它饿啦，想吃什么</span>
+          <span class="sub">谁爱吃什么呀</span>
         </span>
       </button>
       <button class="card shadow" data-go="shadow" aria-label="影子找朋友">
@@ -323,7 +342,7 @@
         </span>
         <span>
           <span class="name">影子朋友</span><br>
-          <span class="sub">谁的影子呀</span>
+          <span class="sub">影子翻身也能认出来</span>
         </span>
       </button>
     </div>
@@ -337,8 +356,7 @@
     </div>
     <div class="message" id="matchMsg" aria-live="polite"></div>
     <div class="stage">
-      <div class="target-box" id="matchTarget" aria-hidden="true"></div>
-      <div class="options" id="matchOptions"></div>
+      <div class="options four" id="matchOptions"></div>
     </div>
     <div class="controls">
       <button class="big-btn ghost" id="matchRestart">🔄 换一题</button>
@@ -349,7 +367,7 @@
   <!-- COUNT -->
   <section class="view" id="view-count">
     <div class="prompt">
-      <span id="countPromptText">点一点，数一数</span>
+      <span id="countPromptText">数一数</span>
       <button class="speak-btn" id="countSpeak" aria-label="听一听题目">🔊</button>
     </div>
     <div class="message" id="countMsg" aria-live="polite"></div>
@@ -379,6 +397,8 @@
       </div>
     </div>
     <div class="controls">
+      <button class="big-btn purple" id="castleChallenge">🎯 照着搭</button>
+      <button class="big-btn ghost" id="castleFree">🖐️ 自由搭</button>
       <button class="big-btn blue" id="castleUndo">↩️ 撤销</button>
       <button class="big-btn ghost" id="castleClear">🧹 清空</button>
       <button class="big-btn orange" id="castleDone">🎉 搭好啦！</button>
@@ -388,11 +408,12 @@
   <!-- BUBBLE -->
   <section class="view" id="view-bubble">
     <div class="prompt"><span>戳泡泡啦 🫧</span></div>
-    <div class="message" id="bubbleMsg" aria-live="polite">点一点泡泡，它就会破哦</div>
+    <div class="message" id="bubbleMsg" aria-live="polite">只戳对颜色的泡泡哦</div>
     <div class="stage" style="justify-content:flex-start">
       <div class="bubble-field" id="bubbleField" aria-label="泡泡池"></div>
     </div>
     <div class="controls">
+      <span class="pop-count target-chip"><span class="dot" id="bubbleDot"></span>只戳<span id="bubbleTargetName">粉色</span>的</span>
       <span class="pop-count">🫧 <span id="popCount">0</span> 个</span>
       <button class="big-btn ghost" id="bubbleRestart">🔄 重新数</button>
     </div>
@@ -407,11 +428,11 @@
     <div class="message" id="feedMsg" aria-live="polite"></div>
     <div class="stage">
       <div class="big-animal" id="feedAnimal" aria-hidden="true">🐰</div>
-      <div class="options" id="feedOptions"></div>
+      <div class="options four" id="feedOptions"></div>
     </div>
     <div class="controls">
-      <button class="big-btn ghost" id="feedRestart">🔄 换一只</button>
-      <button class="big-btn green" id="feedNext" hidden>下一只 ▶</button>
+      <button class="big-btn ghost" id="feedRestart">🔄 换一题</button>
+      <button class="big-btn green" id="feedNext" hidden>下一题 ▶</button>
     </div>
   </section>
 
@@ -424,7 +445,7 @@
     <div class="message" id="shadowMsg" aria-live="polite"></div>
     <div class="stage">
       <div class="big-animal" id="shadowAnimal" aria-hidden="true">🐼</div>
-      <div class="options" id="shadowOptions"></div>
+      <div class="options four" id="shadowOptions"></div>
     </div>
     <div class="controls">
       <button class="big-btn ghost" id="shadowRestart">🔄 换一题</button>
@@ -442,15 +463,19 @@
   function rand(n){ return Math.floor(Math.random()*n); }
   function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){ var j=rand(i+1),t=a[i];a[i]=a[j];a[j]=t; } return a; }
   function pick(a){ return a[rand(a.length)]; }
+  function pickOther(a,not){ var p; do{ p = pick(a); }while(p === not); return p; }
 
   /* ---------- shapes ---------- */
   function shapeInner(shape,color,fillOpacity){
     var f='fill="'+color+'" fill-opacity="'+(fillOpacity==null?1:fillOpacity)+'" stroke="'+color+'" stroke-width="5" stroke-linejoin="round"';
     switch(shape){
       case "circle": return '<circle cx="50" cy="50" r="38" '+f+'/>';
+      case "oval":   return '<ellipse cx="50" cy="50" rx="43" ry="29" '+f+'/>';
       case "square": return '<rect x="14" y="14" width="72" height="72" rx="12" '+f+'/>';
       case "rect":   return '<rect x="6" y="26" width="88" height="48" rx="10" '+f+'/>';
       case "triangle": return '<polygon points="50,12 88,84 12,84" '+f+'/>';
+      case "diamond": return '<polygon points="50,6 88,50 50,94 12,50" '+f+'/>';
+      case "pentagon": return '<polygon points="50,8 90,38 75,86 25,86 10,38" '+f+'/>';
       case "star":   return '<polygon points="50,8 62,38 94,39 68,59 78,91 50,72 22,91 32,59 6,39 38,38" '+f+'/>';
       case "heart":  return '<path d="M50 86 C20 62 12 44 12 30 C12 17 22 9 33 9 C42 9 48 14 50 20 C52 14 58 9 67 9 C78 9 88 17 88 30 C88 44 80 62 50 86 Z" '+f+'/>';
       case "arch":   return '<path d="M16 90 L16 46 C16 24 32 10 50 10 C68 10 84 24 84 46 L84 90 L64 90 L64 52 C64 42 58 36 50 36 C42 36 36 42 36 52 L36 90 Z" '+f+'/>';
@@ -461,7 +486,9 @@
     var s = size ? ' width="'+size+'" height="'+size+'"' : "";
     return '<svg viewBox="0 0 100 100"'+s+' aria-hidden="true">'+shapeInner(shape,color,fillOpacity)+"</svg>";
   }
-  // home card art
+  function shapeInnerAt(shape,color,x,y,size){
+    return '<g transform="translate('+x+","+y+") scale("+(size/100)+')">'+shapeInner(shape,color,0.75)+"</g>";
+  }
   document.querySelectorAll("[data-shape]").forEach(function(el){
     el.innerHTML = shapeSVG(el.getAttribute("data-shape"), el.getAttribute("data-color"), +el.getAttribute("data-size"));
   });
@@ -471,9 +498,6 @@
     + shapeInnerAt("square","#ff5a5a",8,58,64) + shapeInnerAt("square","#4d96ff",128,58,64)
     + shapeInnerAt("arch","#9b5de5",68,52,64) + shapeInnerAt("star","#ffd93d",82,2,36)
     + "</svg>";
-  function shapeInnerAt(shape,color,x,y,size){
-    return '<g transform="translate('+x+","+y+") scale("+(size/100)+')">'+shapeInner(shape,color,0.75)+"</g>";
-  }
 
   /* ---------- sound & speech ---------- */
   var soundOn = true, audioCtx = null;
@@ -504,7 +528,7 @@
       if(!("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(text);
-      u.lang = "zh-CN"; u.rate = 0.88; u.pitch = 1.15;
+      u.lang = "zh-CN"; u.rate = 0.95; u.pitch = 1.1;
       window.speechSynthesis.speak(u);
     }catch(e){}
   }
@@ -516,9 +540,16 @@
   });
   document.addEventListener("pointerdown",ensureAudio,{once:false});
 
-  /* ---------- celebration ---------- */
+  /* ---------- stars & celebration ---------- */
+  var stars = 0;
+  function addStar(n){
+    stars += (n || 1);
+    $("starCount").textContent = stars;
+    var pill = $("starPill");
+    pill.classList.remove("bump-star"); void pill.offsetWidth; pill.classList.add("bump-star");
+  }
   var celebrateTimer = null;
-  var PRAISE = ["太棒啦！","真厉害！","你做到了！","好棒好棒！"];
+  var PRAISE = ["太棒啦！","真厉害！","你做到了！","好棒好棒！","小脑筋转得真快！"];
   function celebrate(word){
     var box = $("celebrate");
     $("celebrateWord").textContent = word || pick(PRAISE);
@@ -551,7 +582,9 @@
     $("modeLabel").textContent = LABELS[view];
     if(view==="match") newMatch(true);
     if(view==="count") newCount(true);
-    if(view==="castle") speak("搭一座城堡吧，先点一块磁力片，再点格子放上去。");
+    if(view==="castle") speak(challenge
+      ? "照着影子搭"+challenge.name+"，选一样的磁力片放上去。"
+      : "搭一座城堡吧，点照着搭可以挑战，也可以自由搭。");
     if(view==="bubble") startBubbles(); else stopBubbles();
     if(view==="feed") newFeed(true);
     if(view==="shadow") newShadow(true);
@@ -561,48 +594,47 @@
   });
   $("homeBtn").addEventListener("click",function(){ sndPop(0); go("home"); });
 
-  /* ================= MATCH ================= */
+  /* ================= MATCH: color AND shape together ================= */
   var COLORS = [
-    {name:"红色",hex:"#ff5a5a"},{name:"黄色",hex:"#ffc93c"},{name:"蓝色",hex:"#4d96ff"},
-    {name:"绿色",hex:"#3fae5a"},{name:"紫色",hex:"#9b5de5"},{name:"橙色",hex:"#ff8c42"}
+    {name:"红色",hex:"#ff5a5a",dark:"#e03131"},{name:"黄色",hex:"#ffc93c",dark:"#e69c00"},
+    {name:"蓝色",hex:"#4d96ff",dark:"#2b6cb0"},{name:"绿色",hex:"#3fae5a",dark:"#2f9e4f"},
+    {name:"紫色",hex:"#9b5de5",dark:"#7b3fe4"},{name:"橙色",hex:"#ff8c42",dark:"#e8590c"},
+    {name:"粉色",hex:"#ff70a6",dark:"#e64980"},{name:"青色",hex:"#22b8cf",dark:"#0c8599"}
   ];
   var SHAPES = [
     {id:"circle",name:"圆形"},{id:"square",name:"正方形"},{id:"triangle",name:"三角形"},
-    {id:"star",name:"星星"},{id:"heart",name:"爱心"}
+    {id:"star",name:"星星"},{id:"heart",name:"爱心"},{id:"oval",name:"椭圆形"},
+    {id:"diamond",name:"菱形"},{id:"pentagon",name:"五边形"}
   ];
   var matchState = null, matchLocked = false;
 
   function newMatch(announce){
     matchLocked = false;
     $("matchNext").hidden = true;
-    $("matchMsg").textContent = "";
+    $("matchMsg").textContent = "颜色和形状都要对哦 👀";
     $("matchMsg").className = "message";
-    var byColor = Math.random() < 0.5;
     var color = pick(COLORS), shape = pick(SHAPES);
-    var options;
-    if(byColor){
-      var others = shuffle(COLORS.filter(function(c){return c!==color;})).slice(0,2);
-      options = shuffle([color].concat(others)).map(function(c){
-        return { shape:shape.id, color:c, correct:c===color, label:c.name+"的"+shape.name };
-      });
-      $("matchPromptText").innerHTML = '找一找 <span class="target-word" style="color:'+color.hex+'">'+color.name+'</span>';
-      matchState = { speak:"找一找，"+color.name+"的在哪里？" };
-    }else{
-      var otherShapes = shuffle(SHAPES.filter(function(s){return s!==shape;})).slice(0,2);
-      options = shuffle([shape].concat(otherShapes)).map(function(s){
-        return { shape:s.id, color:color, correct:s===shape, label:color.name+"的"+s.name };
-      });
-      $("matchPromptText").innerHTML = '找一找 <span class="target-word">'+shape.name+'</span>';
-      matchState = { speak:"找一找，"+shape.name+"在哪里？" };
-    }
-    $("matchTarget").innerHTML = shapeSVG(shape.id, color.hex);
+    var otherColor = pickOther(COLORS, color);
+    var otherShape = pickOther(SHAPES, shape);
+    matchState = {
+      color:color, shape:shape,
+      speak:"找一找，"+color.name+"的"+shape.name+"在哪里？颜色和形状都要对哦。"
+    };
+    $("matchPromptText").innerHTML =
+      '找一找 <span class="target-word" style="color:'+color.dark+'">'+color.name+'</span> 的 <span class="target-word">'+shape.name+'</span>';
+    var options = shuffle([
+      { color:color,      shape:shape,      correct:true  },
+      { color:otherColor, shape:shape,      correct:false },
+      { color:color,      shape:otherShape, correct:false },
+      { color:otherColor, shape:otherShape, correct:false }
+    ]);
     var box = $("matchOptions");
     box.innerHTML = "";
     options.forEach(function(opt){
       var b = document.createElement("button");
       b.className = "option";
-      b.setAttribute("aria-label", opt.label);
-      b.innerHTML = shapeSVG(opt.shape, opt.color.hex);
+      b.setAttribute("aria-label", opt.color.name+"的"+opt.shape.name);
+      b.innerHTML = shapeSVG(opt.shape.id, opt.color.hex);
       b.addEventListener("click",function(){ chooseMatch(b,opt); });
       box.appendChild(b);
     });
@@ -613,66 +645,93 @@
     if(opt.correct){
       matchLocked = true;
       btn.classList.add("correct");
-      $("matchMsg").textContent = "🎉 对啦，就是它！";
+      $("matchMsg").textContent = "🎉 对啦，就是"+matchState.color.name+"的"+matchState.shape.name+"！";
       $("matchMsg").className = "message";
       $("matchNext").hidden = false;
-      sndWin(); celebrate();
-      speak(pick(PRAISE));
+      addStar(); sndWin(); celebrate();
+      speak("对啦，"+matchState.color.name+"的"+matchState.shape.name+"，"+pick(PRAISE));
     }else{
       btn.classList.remove("wiggle"); void btn.offsetWidth; btn.classList.add("wiggle");
-      $("matchMsg").textContent = "没关系，再试一次，你可以的 💪";
+      var hint;
+      if(opt.color === matchState.color) hint = "颜色对啦，形状不对，再看看形状哦";
+      else if(opt.shape === matchState.shape) hint = "形状对啦，颜色不对，再看看颜色哦";
+      else hint = "颜色和形状都不对哦，再试一次";
+      $("matchMsg").textContent = hint+" 💪";
       $("matchMsg").className = "message gentle";
       sndGentle();
+      speak(hint);
     }
   }
   $("matchSpeak").addEventListener("click",function(){ if(matchState) speak(matchState.speak); });
   $("matchRestart").addEventListener("click",function(){ sndPop(0); newMatch(true); });
   $("matchNext").addEventListener("click",function(){ sndPop(2); newMatch(true); });
 
-  /* ================= COUNT ================= */
+  /* ================= COUNT: count one kind among many ================= */
   var ANIMALS = [
     {emoji:"🐰",name:"小兔子"},{emoji:"🐤",name:"小鸡"},{emoji:"🐷",name:"小猪"},
     {emoji:"🐸",name:"小青蛙"},{emoji:"🐼",name:"熊猫"},{emoji:"🐱",name:"小猫"},
     {emoji:"🐶",name:"小狗"},{emoji:"🦆",name:"小鸭子"},{emoji:"🐻",name:"小熊"},{emoji:"🐵",name:"小猴子"}
   ];
-  var NUM_WORDS = ["","一","二","三","四","五"];
-  var NUM_COLORS = ["#ff5a5a","#f5a623","#3fae5a","#4d96ff","#9b5de5"];
+  var NUM_WORDS = ["","一","二","三","四","五","六","七","八","九","十"];
+  var NUM_COLORS = ["#ff5a5a","#f5a623","#3fae5a","#4d96ff","#9b5de5","#ff70a6","#22b8cf","#ff8c42"];
   var countState = null;
 
   function newCount(announce){
     var animal = pick(ANIMALS);
-    var total = 1 + rand(5);
-    countState = { animal:animal, total:total, counted:0, done:false, speak:"点一点，数一数，有几只"+animal.name+"？" };
+    var others = shuffle(ANIMALS.filter(function(a){ return a!==animal; })).slice(0,3);
+    var total, targetCount, otherCount;
+    do{
+      total = 7 + rand(5);              /* 7–11 animals on the meadow */
+      targetCount = 2 + rand(5);        /* 2–6 of the target kind */
+      otherCount = total - targetCount;
+    }while(otherCount < 3 || otherCount > 7);
+    var items = [];
+    var i;
+    for(i=0;i<targetCount;i++) items.push(animal);
+    for(i=0;i<otherCount;i++) items.push(pick(others));
+    items = shuffle(items);
+    countState = {
+      animal:animal, total:targetCount, counted:0, done:false, wrongSpoken:false,
+      speak:"草地上有好多小动物，数一数，有几只"+animal.name+"？只点"+animal.name+"哦。"
+    };
     $("countNext").hidden = true;
-    $("countMsg").textContent = "";
+    $("countMsg").textContent = "只点"+animal.name+"，其他的不要点哦";
     $("countMsg").className = "message";
-    $("countPromptText").textContent = "点一点，数一数";
+    $("countPromptText").innerHTML =
+      '数一数 <span class="target-word">'+animal.emoji+" "+animal.name+'</span>';
     $("bigNumber").textContent = "?";
     $("numOptions").innerHTML = "";
     renderPaws();
     var meadow = $("meadow");
     meadow.innerHTML = "";
-    for(var i=0;i<total;i++){
-      (function(){
-        var b = document.createElement("button");
-        b.className = "animal";
-        b.setAttribute("aria-label", animal.name);
-        b.innerHTML = '<span aria-hidden="true">'+animal.emoji+'</span><span class="badge"></span>';
-        b.addEventListener("click",function(){ tapAnimal(b); });
-        meadow.appendChild(b);
-      })();
-    }
+    items.forEach(function(a){
+      var b = document.createElement("button");
+      b.className = "animal";
+      b.setAttribute("aria-label", a.name);
+      b.innerHTML = '<span aria-hidden="true">'+a.emoji+'</span><span class="badge"></span>';
+      b.addEventListener("click",function(){ tapAnimal(b,a); });
+      meadow.appendChild(b);
+    });
     if(announce) speak(countState.speak);
   }
   function renderPaws(){
     var html = "";
-    for(var i=0;i<countState.total;i++){
-      html += '<span class="'+(i<countState.counted?"on":"")+'">●</span>';
-    }
+    for(var i=0;i<countState.counted;i++) html += "<span>●</span>";
     $("paws").innerHTML = html;
   }
-  function tapAnimal(btn){
+  function tapAnimal(btn,a){
     if(countState.done) return;
+    if(a !== countState.animal){
+      btn.classList.remove("wiggle"); void btn.offsetWidth; btn.classList.add("wiggle");
+      $("countMsg").textContent = "这是"+a.name+"，我们只数"+countState.animal.name+"哦 🙈";
+      $("countMsg").className = "message gentle";
+      sndGentle();
+      if(!countState.wrongSpoken){
+        countState.wrongSpoken = true;
+        speak("这是"+a.name+"，我们只数"+countState.animal.name+"哦。");
+      }
+      return;
+    }
     btn.classList.remove("jump"); void btn.offsetWidth; btn.classList.add("jump");
     if(btn.classList.contains("counted")){
       sndPop(+btn.querySelector(".badge").textContent - 1);
@@ -685,29 +744,30 @@
     big.textContent = countState.counted;
     big.classList.remove("bump"); void big.offsetWidth; big.classList.add("bump");
     renderPaws();
+    $("countMsg").textContent = "只点"+countState.animal.name+"，其他的不要点哦";
+    $("countMsg").className = "message";
     sndPop(countState.counted - 1);
     speak(NUM_WORDS[countState.counted]);
     if(countState.counted === countState.total){
-      setTimeout(showNumOptions, 650);
+      setTimeout(showNumOptions, 700);
     }
   }
   function showNumOptions(){
-    if(!countState || countState.done) return;
-    $("countPromptText").textContent = "一共有几只呀？";
+    if(!countState || countState.done || countState.counted !== countState.total) return;
+    if($("numOptions").children.length) return;
+    $("countPromptText").textContent = "一共有几只"+countState.animal.name+"呀？";
     $("countMsg").textContent = "数完啦！选一个大数字吧 👇";
     $("countMsg").className = "message";
     countState.speak = "一共有几只"+countState.animal.name+"呀？";
     speak(countState.speak);
     var total = countState.total;
-    var pool = [1,2,3,4,5].filter(function(n){ return n!==total; });
-    pool.sort(function(a,b){ return Math.abs(a-total)-Math.abs(b-total); });
-    var opts = shuffle([total, pool[0], pool[1]]);
+    var opts = shuffle([total, total+1, total-1, total+2]);
     var box = $("numOptions");
     box.innerHTML = "";
     opts.forEach(function(n){
       var b = document.createElement("button");
       b.className = "num-btn";
-      b.style.background = NUM_COLORS[n-1];
+      b.style.background = NUM_COLORS[(n-1) % NUM_COLORS.length];
       b.textContent = n;
       b.setAttribute("aria-label","数字 "+n);
       b.addEventListener("click",function(){ chooseNumber(b,n); });
@@ -722,11 +782,13 @@
       $("countMsg").textContent = "🎉 对啦，一共 "+n+" 只"+countState.animal.name+"！";
       $("countMsg").className = "message";
       $("countNext").hidden = false;
-      sndWin(); celebrate();
-      speak("对啦，一共"+NUM_WORDS[n]+"只，"+pick(PRAISE));
+      addStar(); sndWin(); celebrate();
+      speak("对啦，一共"+NUM_WORDS[n]+"只"+countState.animal.name+"，"+pick(PRAISE));
     }else{
       btn.classList.remove("wiggle"); void btn.offsetWidth; btn.classList.add("wiggle");
-      $("countMsg").textContent = "再数一数哦，慢慢来 🐾";
+      $("countMsg").textContent = (n > countState.total)
+        ? "好像数多啦，再数一数哦 🐾"
+        : "好像数少啦，再数一数哦 🐾";
       $("countMsg").className = "message gentle";
       sndGentle();
     }
@@ -735,7 +797,7 @@
   $("countRestart").addEventListener("click",function(){ sndPop(0); newCount(true); });
   $("countNext").addEventListener("click",function(){ sndPop(2); newCount(true); });
 
-  /* ================= CASTLE ================= */
+  /* ================= CASTLE: free build + copy-the-shadow challenge ================= */
   var COLS = 7, ROWS = 5;
   var TILES = [
     {shape:"square",  color:"#ff5a5a", name:"红色方块"},
@@ -745,16 +807,54 @@
     {shape:"rect",    color:"#9b5de5", name:"紫色长块"},
     {shape:"arch",    color:"#ff8c42", name:"橙色拱门"},
     {shape:"circle",  color:"#ff70a6", name:"粉色圆圈"},
-    {shape:"star",    color:"#ffd93d", name:"星星"}
+    {shape:"star",    color:"#ffd93d", name:"星星"},
+    {shape:"heart",   color:"#ff70a6", name:"粉色爱心"},
+    {shape:"diamond", color:"#22b8cf", name:"青色菱形"}
+  ];
+  /* challenge patterns: [col,row,tileIndex] on the 7x5 board */
+  var PATTERNS = [
+    { name:"小房子", cells:[
+      [2,1,2],[3,1,2],[4,1,2],
+      [2,2,0],[3,2,6],[4,2,0],
+      [2,3,0],[3,3,5],[4,3,0]
+    ]},
+    { name:"城堡", cells:[
+      [1,1,2],[5,1,2],
+      [1,2,1],[3,2,7],[5,2,1],
+      [2,3,0],[3,3,5],[4,3,0],
+      [2,4,4],[3,4,4],[4,4,4]
+    ]},
+    { name:"火箭", cells:[
+      [3,0,2],
+      [3,1,1],
+      [3,2,6],
+      [2,3,3],[3,3,1],[4,3,3],
+      [3,4,8]
+    ]},
+    { name:"小花", cells:[
+      [3,1,8],
+      [2,2,6],[3,2,7],[4,2,6],
+      [3,3,8],
+      [2,4,3],[3,4,3],[4,4,3]
+    ]},
+    { name:"小船", cells:[
+      [3,0,7],
+      [3,1,2],[4,1,9],
+      [3,2,1],
+      [1,3,4],[2,3,4],[3,3,4],[4,3,4],[5,3,4],
+      [2,4,0],[3,4,0],[4,4,0]
+    ]}
   ];
   var grid = new Array(COLS*ROWS).fill(null);
   var history = [];
-  var selectedTile = 0; // index into TILES, or -1 for eraser
+  var selectedTile = 0; /* index into TILES, or -1 for eraser */
   var clearArmed = false, clearTimer = null;
+  var challenge = null; /* {name, req:{idx:tileIndex}, rewarded} */
+  var lastPattern = null;
 
   var board = $("castleBoard");
   var cells = [];
-  for(var i=0;i<COLS*ROWS;i++){
+  for(var ci=0;ci<COLS*ROWS;ci++){
     (function(idx){
       var c = document.createElement("button");
       c.className = "cell";
@@ -762,7 +862,7 @@
       c.addEventListener("click",function(){ placeTile(idx); });
       board.appendChild(c);
       cells.push(c);
-    })(i);
+    })(ci);
   }
   var palette = $("palette");
   var tileBtns = [];
@@ -792,23 +892,59 @@
     sndPop(idx === -1 ? 0 : idx % 5);
     $("castleMsg").textContent = idx === -1
       ? "橡皮来啦，点一块就能拿掉它"
-      : "选好啦！点格子，把"+TILES[idx].name+"放上去";
+      : (challenge
+          ? "选好啦，把"+TILES[idx].name+"放到一样的影子上"
+          : "选好啦！点格子，把"+TILES[idx].name+"放上去");
     $("castleMsg").className = "message";
   }
   function renderCell(idx,pop){
     var cell = cells[idx], v = grid[idx];
-    if(v === null){
-      cell.innerHTML = "";
-      cell.classList.remove("placed");
-    }else{
+    var reqTile = challenge ? challenge.req[idx] : undefined;
+    cell.classList.remove("placed","ghost","correct-cell");
+    if(v !== null){
       cell.innerHTML = shapeSVG(TILES[v].shape, TILES[v].color, null, 0.6);
       cell.classList.add("placed");
+      if(reqTile !== undefined && v === reqTile) cell.classList.add("correct-cell");
+    }else if(reqTile !== undefined){
+      cell.innerHTML = shapeSVG(TILES[reqTile].shape, TILES[reqTile].color, null, 0.35);
+      cell.classList.add("ghost");
+    }else{
+      cell.innerHTML = "";
     }
     if(pop){
       cell.classList.remove("drop-pop"); void cell.offsetWidth; cell.classList.add("drop-pop");
     }
   }
+  function renderAllCells(){
+    for(var i=0;i<grid.length;i++) renderCell(i,false);
+  }
+  function challengeRemaining(){
+    if(!challenge) return 0;
+    var left = 0;
+    Object.keys(challenge.req).forEach(function(k){
+      if(grid[+k] !== challenge.req[k]) left++;
+    });
+    return left;
+  }
+  function castleProgressMsg(prefix){
+    var left = challengeRemaining();
+    $("castleMsg").textContent = (prefix || "") +
+      (left > 0
+        ? "照着影子搭"+challenge.name+"，还差 "+left+" 块"
+        : challenge.name+"搭好啦！🎉");
+    $("castleMsg").className = "message";
+  }
   function placeTile(idx){
+    var reqTile = challenge ? challenge.req[idx] : undefined;
+    if(reqTile !== undefined && selectedTile !== -1 && selectedTile !== reqTile){
+      var cell = cells[idx];
+      cell.classList.remove("wiggle"); void cell.offsetWidth; cell.classList.add("wiggle");
+      $("castleMsg").textContent = "这里要放"+TILES[reqTile].name+"哦，先选它吧 👆";
+      $("castleMsg").className = "message gentle";
+      sndGentle();
+      speak("这里要放"+TILES[reqTile].name+"哦。");
+      return;
+    }
     var next = (selectedTile === -1) ? null : selectedTile;
     if(grid[idx] === next) { sndPop(1); return; }
     history.push(grid.slice());
@@ -817,12 +953,57 @@
     renderCell(idx,true);
     if(next === null) sndGentle(); else sndPlace();
     disarmClear();
+    if(challenge){
+      if(challengeRemaining() === 0){
+        if(!challenge.rewarded){
+          challenge.rewarded = true;
+          addStar(); sndWin(); celebrate(challenge.name+"搭好啦！");
+          speak("哇，"+challenge.name+"搭好啦，"+pick(PRAISE));
+        }else{
+          sndWin();
+        }
+        castleProgressMsg();
+      }else{
+        castleProgressMsg();
+      }
+    }
+  }
+  function startChallenge(){
+    var pattern = pickOther(PATTERNS, lastPattern);
+    lastPattern = pattern;
+    challenge = { name:pattern.name, req:{}, rewarded:false };
+    pattern.cells.forEach(function(c){
+      challenge.req[c[1]*COLS + c[0]] = c[2];
+    });
+    grid = new Array(COLS*ROWS).fill(null);
+    history = [];
+    renderAllCells();
+    disarmClear();
+    $("castleHint").textContent = "影子是提示：选一样的磁力片，放到影子上";
+    selectTile(pattern.cells[0][2]);
+    castleProgressMsg();
+    speak("挑战来啦，照着影子搭"+pattern.name+"，选一样的磁力片放上去。");
   }
   function disarmClear(){
     clearArmed = false;
     $("castleClear").textContent = "🧹 清空";
     clearTimeout(clearTimer);
   }
+  $("castleChallenge").addEventListener("click",function(){ sndPop(3); startChallenge(); });
+  $("castleFree").addEventListener("click",function(){
+    if(!challenge){
+      $("castleMsg").textContent = "已经是自由搭啦，想搭什么都可以";
+      $("castleMsg").className = "message gentle";
+      sndGentle(); return;
+    }
+    challenge = null;
+    renderAllCells();
+    $("castleHint").textContent = "想拿掉一块？选橡皮，再点它";
+    $("castleMsg").textContent = "自由搭吧，想搭什么都可以 ✨";
+    $("castleMsg").className = "message";
+    sndPop(2);
+    speak("自由搭吧，想搭什么都可以。");
+  });
   $("castleUndo").addEventListener("click",function(){
     if(!history.length){
       $("castleMsg").textContent = "还没有搭东西哦，先放一块吧";
@@ -830,9 +1011,12 @@
       sndGentle(); return;
     }
     grid = history.pop();
-    for(var i=0;i<grid.length;i++) renderCell(i,false);
-    $("castleMsg").textContent = "拿掉啦，继续搭吧";
-    $("castleMsg").className = "message";
+    renderAllCells();
+    if(challenge) castleProgressMsg("拿掉啦，");
+    else{
+      $("castleMsg").textContent = "拿掉啦，继续搭吧";
+      $("castleMsg").className = "message";
+    }
     sndPop(1);
     disarmClear();
   });
@@ -850,13 +1034,31 @@
     }
     history.push(grid.slice());
     grid = new Array(COLS*ROWS).fill(null);
-    for(var i=0;i<grid.length;i++) renderCell(i,false);
-    $("castleMsg").textContent = "清空啦，重新搭一座新的吧！";
-    $("castleMsg").className = "message";
+    renderAllCells();
+    if(challenge) castleProgressMsg("清空啦，");
+    else{
+      $("castleMsg").textContent = "清空啦，重新搭一座新的吧！";
+      $("castleMsg").className = "message";
+    }
     sndPop(0);
     disarmClear();
   });
   $("castleDone").addEventListener("click",function(){
+    if(challenge){
+      var left = challengeRemaining();
+      if(left > 0){
+        $("castleMsg").textContent = "还差 "+left+" 块哦，看看影子哪里空着 👀";
+        $("castleMsg").className = "message gentle";
+        sndGentle();
+        speak("还差"+left+"块哦，看看影子哪里空着。");
+        return;
+      }
+      $("castleMsg").textContent = "哇，"+challenge.name+"搭得真好！🏰";
+      $("castleMsg").className = "message";
+      sndWin(); celebrate(challenge.name+"搭好啦！");
+      speak("哇，"+challenge.name+"搭得真好！");
+      return;
+    }
     var n = grid.filter(function(v){ return v!==null; }).length;
     if(n === 0){
       $("castleMsg").textContent = "先放几块磁力片，再点搭好啦哦";
@@ -869,21 +1071,40 @@
     speak("哇，你的城堡好漂亮！");
   });
 
-  /* ================= BUBBLE ================= */
+  /* ================= BUBBLE: pop only the target color ================= */
   var bubbleTimer = null, popped = 0;
-  var BUBBLE_COLORS = ["rgba(255,112,166,.55)","rgba(77,150,255,.5)","rgba(255,201,60,.55)","rgba(63,174,90,.5)","rgba(155,93,229,.5)","rgba(255,140,66,.55)"];
+  var BUBBLE_COLORS = [
+    {name:"粉色", rgba:"rgba(255,112,166,.55)", dot:"#ff70a6"},
+    {name:"蓝色", rgba:"rgba(77,150,255,.5)",   dot:"#4d96ff"},
+    {name:"黄色", rgba:"rgba(255,201,60,.55)",  dot:"#ffc93c"},
+    {name:"绿色", rgba:"rgba(63,174,90,.5)",    dot:"#3fae5a"},
+    {name:"紫色", rgba:"rgba(155,93,229,.5)",   dot:"#9b5de5"},
+    {name:"橙色", rgba:"rgba(255,140,66,.55)",  dot:"#ff8c42"}
+  ];
   var BUBBLE_FACES = ["","","⭐","💛","🌸","🐟","🦋"];
+  var bubbleTarget = null;
+  function setBubbleTarget(color){
+    bubbleTarget = color;
+    $("bubbleDot").style.background = color.dot;
+    $("bubbleTargetName").textContent = color.name;
+    $("bubbleMsg").textContent = "只戳"+color.name+"的泡泡，其他颜色不要碰哦";
+    $("bubbleMsg").className = "message";
+  }
+  setBubbleTarget(pick(BUBBLE_COLORS));
   function spawnBubble(prefill){
     var field = $("bubbleField");
     if(!field || current !== "bubble") return;
-    if(field.querySelectorAll(".bubble").length >= 8) return;
-    var size = 78 + rand(62);
+    if(field.querySelectorAll(".bubble").length >= 9) return;
+    var size = 62 + rand(52);
+    var color = (Math.random() < 0.45)
+      ? bubbleTarget
+      : pick(BUBBLE_COLORS.filter(function(c){ return c !== bubbleTarget; }));
     var b = document.createElement("button");
     b.className = "bubble";
-    b.setAttribute("aria-label","泡泡");
+    b.setAttribute("aria-label", color.name+"泡泡");
     b.style.width = size+"px"; b.style.height = size+"px";
     b.style.left = (2 + Math.random()*76)+"%";
-    b.style.background = "radial-gradient(circle at 32% 28%, rgba(255,255,255,.95), "+pick(BUBBLE_COLORS)+" 62%)";
+    b.style.background = "radial-gradient(circle at 32% 28%, rgba(255,255,255,.95), "+color.rgba+" 62%)";
     var face = pick(BUBBLE_FACES);
     if(face){
       b.innerHTML = '<span class="face" aria-hidden="true">'+face+'</span>';
@@ -891,14 +1112,22 @@
     }
     b.style.setProperty("--rise", (-(field.clientHeight + 180))+"px");
     var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var dur = reduced ? 30 : 6.5 + Math.random()*4;
+    var dur = reduced ? 30 : 4.2 + Math.random()*2.6;
     b.style.animationDuration = dur+"s";
     if(prefill) b.style.animationDelay = (-dur*prefill)+"s";
-    b.addEventListener("click",function(){ popBubble(b); });
+    b.addEventListener("click",function(){ popBubble(b,color); });
     b.addEventListener("animationend",function(){ b.remove(); });
     field.appendChild(b);
   }
-  function popBubble(b){
+  function popBubble(b,color){
+    if(color !== bubbleTarget){
+      b.classList.add("wrong");
+      setTimeout(function(){ b.classList.remove("wrong"); },380);
+      $("bubbleMsg").textContent = "这是"+color.name+"的，我们只戳"+bubbleTarget.name+"的哦 🙈";
+      $("bubbleMsg").className = "message gentle";
+      sndGentle();
+      return;
+    }
     var field = $("bubbleField");
     var r = b.getBoundingClientRect(), fr = field.getBoundingClientRect();
     var burst = document.createElement("span");
@@ -913,18 +1142,23 @@
     $("popCount").textContent = popped;
     sndPop(popped % 8);
     if(popped % 10 === 0){
-      sndWin(); celebrate("戳破 "+popped+" 个啦！");
-      speak("哇，戳破"+popped+"个泡泡啦，太厉害啦！");
-    }else if(popped % 5 === 0){
-      speak("已经戳破"+popped+"个啦！");
+      addStar(); sndWin(); celebrate("戳对 "+popped+" 个啦！");
+      var next = pickOther(BUBBLE_COLORS, bubbleTarget);
+      setBubbleTarget(next);
+      speak("戳对十个啦，太厉害啦！现在只戳"+next.name+"的泡泡哦。");
+    }else{
+      $("bubbleMsg").textContent = "戳对啦！只戳"+bubbleTarget.name+"的泡泡哦";
+      $("bubbleMsg").className = "message";
+      if(popped % 5 === 0) speak("已经戳对"+popped+"个啦！");
     }
     spawnBubble();
   }
   function startBubbles(){
     stopBubbles();
-    speak("戳泡泡啦，点一点，泡泡就会破哦！");
-    [0.12,0.34,0.52,0.68,0.24].forEach(function(f){ spawnBubble(f); });
-    bubbleTimer = setInterval(spawnBubble, 1100);
+    setBubbleTarget(bubbleTarget);
+    speak("戳泡泡啦，只戳"+bubbleTarget.name+"的泡泡，其他颜色不要碰哦！");
+    [0.1,0.3,0.48,0.64,0.22,0.56].forEach(function(f){ spawnBubble(f); });
+    bubbleTimer = setInterval(spawnBubble, 850);
   }
   function stopBubbles(){
     if(bubbleTimer){ clearInterval(bubbleTimer); bubbleTimer = null; }
@@ -932,11 +1166,12 @@
   $("bubbleRestart").addEventListener("click",function(){
     popped = 0;
     $("popCount").textContent = "0";
+    setBubbleTarget(pickOther(BUBBLE_COLORS, bubbleTarget));
     sndPop(0);
-    speak("重新开始戳泡泡啦！");
+    speak("重新开始，只戳"+bubbleTarget.name+"的泡泡哦！");
   });
 
-  /* ================= FEED ================= */
+  /* ================= FEED: animal→food and food→animal ================= */
   var FEED_PAIRS = [
     {animal:"🐰",name:"小兔子",food:"🥕",foodName:"胡萝卜"},
     {animal:"🐼",name:"熊猫",food:"🎋",foodName:"竹子"},
@@ -945,7 +1180,13 @@
     {animal:"🐶",name:"小狗",food:"🦴",foodName:"骨头"},
     {animal:"🐷",name:"小猪",food:"🍎",foodName:"苹果"},
     {animal:"🐭",name:"小老鼠",food:"🧀",foodName:"奶酪"},
-    {animal:"🐻",name:"小熊",food:"🍯",foodName:"蜂蜜"}
+    {animal:"🐻",name:"小熊",food:"🍯",foodName:"蜂蜜"},
+    {animal:"🐘",name:"大象",food:"🍉",foodName:"西瓜"},
+    {animal:"🦒",name:"长颈鹿",food:"🌿",foodName:"树叶"},
+    {animal:"🦆",name:"小鸭子",food:"🌽",foodName:"玉米"},
+    {animal:"🐸",name:"小青蛙",food:"🪰",foodName:"小虫子"},
+    {animal:"🦁",name:"狮子",food:"🍗",foodName:"鸡腿"},
+    {animal:"🐢",name:"小乌龟",food:"🥬",foodName:"白菜"}
   ];
   var feedState = null, feedLocked = false;
   function newFeed(announce){
@@ -954,19 +1195,27 @@
     $("feedMsg").textContent = "";
     $("feedMsg").className = "message";
     var pair = pick(FEED_PAIRS);
-    var others = shuffle(FEED_PAIRS.filter(function(p){ return p!==pair; })).slice(0,2);
-    feedState = { pair:pair, speak:pair.name+"饿啦，它想吃什么呀？" };
-    $("feedPromptText").textContent = pair.name+"饿啦 🍽️";
+    var others = shuffle(FEED_PAIRS.filter(function(p){ return p!==pair; })).slice(0,3);
+    var reverse = Math.random() < 0.5;
+    feedState = {
+      pair:pair, reverse:reverse,
+      speak: reverse
+        ? "谁爱吃"+pair.foodName+"呀？想一想，点一点。"
+        : pair.name+"饿啦，它想吃什么呀？"
+    };
+    $("feedPromptText").textContent = reverse
+      ? "谁爱吃"+pair.foodName+"呀？"
+      : pair.name+"饿啦 🍽️";
     var big = $("feedAnimal");
-    big.textContent = pair.animal;
+    big.textContent = reverse ? pair.food : pair.animal;
     big.classList.remove("happy");
     var box = $("feedOptions");
     box.innerHTML = "";
     shuffle([pair].concat(others)).forEach(function(p){
       var b = document.createElement("button");
       b.className = "option emoji-btn";
-      b.setAttribute("aria-label", p.foodName);
-      b.innerHTML = '<span aria-hidden="true">'+p.food+'</span>';
+      b.setAttribute("aria-label", reverse ? p.name : p.foodName);
+      b.innerHTML = '<span aria-hidden="true">'+(reverse ? p.animal : p.food)+'</span>';
       b.addEventListener("click",function(){ chooseFood(b,p); });
       box.appendChild(b);
     });
@@ -978,14 +1227,18 @@
       feedLocked = true;
       btn.classList.add("correct");
       $("feedAnimal").classList.add("happy");
-      $("feedMsg").textContent = "😋 好好吃，谢谢你！";
+      $("feedMsg").textContent = feedState.reverse
+        ? "🎉 对啦，"+p.name+"爱吃"+p.foodName+"！"
+        : "😋 好好吃，谢谢你！";
       $("feedMsg").className = "message";
       $("feedNext").hidden = false;
-      sndWin(); celebrate("吃饱啦！");
-      speak(feedState.pair.name+"吃到"+p.foodName+"啦，"+pick(PRAISE));
+      addStar(); sndWin(); celebrate(feedState.reverse ? "答对啦！" : "吃饱啦！");
+      speak(p.name+"吃到"+p.foodName+"啦，"+pick(PRAISE));
     }else{
       btn.classList.remove("wiggle"); void btn.offsetWidth; btn.classList.add("wiggle");
-      $("feedMsg").textContent = "它摇摇头，再想想哦 🤔";
+      $("feedMsg").textContent = feedState.reverse
+        ? "它不爱吃这个，再想想哦 🤔"
+        : "它摇摇头，再想想哦 🤔";
       $("feedMsg").className = "message gentle";
       sndGentle();
     }
@@ -994,11 +1247,17 @@
   $("feedRestart").addEventListener("click",function(){ sndPop(0); newFeed(true); });
   $("feedNext").addEventListener("click",function(){ sndPop(2); newFeed(true); });
 
-  /* ================= SHADOW ================= */
+  /* ================= SHADOW: similar animals, flipped & reverse ================= */
   var SHADOW_ANIMALS = [
-    {emoji:"🐰",name:"小兔子"},{emoji:"🐼",name:"熊猫"},{emoji:"🐱",name:"小猫"},
-    {emoji:"🐶",name:"小狗"},{emoji:"🐸",name:"小青蛙"},{emoji:"🦆",name:"小鸭子"},
-    {emoji:"🐷",name:"小猪"},{emoji:"🦁",name:"狮子"},{emoji:"🐘",name:"大象"},{emoji:"🦒",name:"长颈鹿"}
+    {emoji:"🐰",name:"小兔子",group:"ears"},{emoji:"🐱",name:"小猫",group:"ears"},
+    {emoji:"🐶",name:"小狗",group:"ears"},{emoji:"🦊",name:"狐狸",group:"ears"},
+    {emoji:"🐯",name:"老虎",group:"ears"},
+    {emoji:"🐼",name:"熊猫",group:"round"},{emoji:"🐷",name:"小猪",group:"round"},
+    {emoji:"🐸",name:"小青蛙",group:"round"},{emoji:"🦉",name:"猫头鹰",group:"round"},
+    {emoji:"🐧",name:"企鹅",group:"round"},
+    {emoji:"🦁",name:"狮子",group:"big"},{emoji:"🐘",name:"大象",group:"big"},
+    {emoji:"🦒",name:"长颈鹿",group:"big"},{emoji:"🦓",name:"斑马",group:"big"},
+    {emoji:"🐴",name:"小马",group:"big"},{emoji:"🦆",name:"小鸭子",group:"round"}
   ];
   var shadowState = null, shadowLocked = false;
   function newShadow(announce){
@@ -1007,19 +1266,40 @@
     $("shadowMsg").textContent = "";
     $("shadowMsg").className = "message";
     var target = pick(SHADOW_ANIMALS);
-    var others = shuffle(SHADOW_ANIMALS.filter(function(a){ return a!==target; })).slice(0,2);
-    shadowState = { target:target, speak:"找一找，"+target.name+"的影子在哪里？" };
-    $("shadowPromptText").textContent = target.name+"的影子在哪里？";
+    var sameGroup = shuffle(SHADOW_ANIMALS.filter(function(a){
+      return a!==target && a.group===target.group;
+    }));
+    var rest = shuffle(SHADOW_ANIMALS.filter(function(a){
+      return a!==target && a.group!==target.group;
+    }));
+    var others = sameGroup.concat(rest).slice(0,3);
+    var reverse = Math.random() < 0.5;
+    shadowState = {
+      target:target, reverse:reverse,
+      speak: reverse
+        ? "这个黑黑的影子是谁呀？仔细看看它的形状。"
+        : "找一找，"+target.name+"的影子在哪里？影子可能会翻个身哦。"
+    };
+    $("shadowPromptText").textContent = reverse
+      ? "这个影子是谁呀？"
+      : target.name+"的影子在哪里？";
     var big = $("shadowAnimal");
-    big.textContent = target.emoji;
+    big.innerHTML = reverse
+      ? '<span class="silhouette flip" aria-hidden="true">'+target.emoji+'</span>'
+      : '<span aria-hidden="true">'+target.emoji+'</span>';
     big.classList.remove("happy");
     var box = $("shadowOptions");
     box.innerHTML = "";
     shuffle([target].concat(others)).forEach(function(a){
       var b = document.createElement("button");
       b.className = "option emoji-btn";
-      b.setAttribute("aria-label", a.name+"的影子");
-      b.innerHTML = '<span class="sil" aria-hidden="true">'+a.emoji+'</span>';
+      b.setAttribute("aria-label", reverse ? a.name : a.name+"的影子");
+      if(reverse){
+        b.innerHTML = '<span aria-hidden="true">'+a.emoji+'</span>';
+      }else{
+        var flip = (a === target) || Math.random() < 0.4;
+        b.innerHTML = '<span class="sil'+(flip ? " flip" : "")+'" aria-hidden="true">'+a.emoji+'</span>';
+      }
       b.addEventListener("click",function(){ chooseShadow(b,a); });
       box.appendChild(b);
     });
@@ -1031,14 +1311,14 @@
       shadowLocked = true;
       btn.classList.add("correct");
       $("shadowAnimal").classList.add("happy");
-      $("shadowMsg").textContent = "🎉 对啦，就是"+a.name+"的影子！";
+      $("shadowMsg").textContent = "🎉 对啦，就是"+a.name+"！";
       $("shadowMsg").className = "message";
       $("shadowNext").hidden = false;
-      sndWin(); celebrate();
-      speak("对啦，就是"+a.name+"的影子，"+pick(PRAISE));
+      addStar(); sndWin(); celebrate();
+      speak("对啦，就是"+a.name+"，"+pick(PRAISE));
     }else{
       btn.classList.remove("wiggle"); void btn.offsetWidth; btn.classList.add("wiggle");
-      $("shadowMsg").textContent = "没关系，再看看形状哦 👀";
+      $("shadowMsg").textContent = "没关系，再看看耳朵和尾巴哦 👀";
       $("shadowMsg").className = "message gentle";
       sndGentle();
     }
