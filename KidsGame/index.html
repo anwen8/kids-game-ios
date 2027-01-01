@@ -6,6 +6,9 @@
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:,">
 <title>3岁儿童益智游戏</title>
+
+
+
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{height:100%}
@@ -49,15 +52,20 @@
   .card{
     border:4px solid #3a2e4f;border-radius:34px;padding:22px 14px 20px;text-align:center;color:#3a2e4f;
     box-shadow:0 8px 0 #3a2e4f;transition:transform .15s;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:280px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:238px;
   }
   .card:active{transform:translateY(5px) scale(.99);box-shadow:0 3px 0 #3a2e4f}
-  .card .art{height:132px;display:flex;align-items:center;justify-content:center;gap:4px}
+  .card .art{height:108px;display:flex;align-items:center;justify-content:center;gap:4px}
   .card .name{font-family:"ZCOOL KuaiLe","PingFang SC",sans-serif;font-size:clamp(26px,4.6vw,36px);letter-spacing:2px}
   .card .sub{font-size:16px;font-weight:700;color:#6b5b95}
   .card.match{background:linear-gradient(180deg,#fff0f0,#ffe1e1)}
   .card.count{background:linear-gradient(180deg,#eaffef,#d2f7dc)}
   .card.castle{background:linear-gradient(180deg,#eef4ff,#dbe9ff)}
+  .card.bubble-card{background:linear-gradient(180deg,#fff0f7,#ffd9ec)}
+  .card.feed{background:linear-gradient(180deg,#fff6e5,#ffe3b3)}
+  .card.shadow{background:linear-gradient(180deg,#f1eaff,#ddd0ff)}
+  .mini-bubble{border-radius:50%;border:3px solid rgba(58,46,79,.45);display:inline-block}
+  .silhouette{filter:brightness(0);opacity:.72}
   .card .animals{font-size:56px;line-height:1;letter-spacing:-6px}
   .card .nums{display:flex;gap:8px}
   .card .nums span{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:22px;font-weight:900;color:#fff;border:3px solid #3a2e4f}
@@ -179,6 +187,39 @@
   .tile-btn.selected{border-color:#3a2e4f;box-shadow:0 5px 0 #3a2e4f;transform:translateY(-5px) scale(1.08);background:#fff8db}
   .castle-hint{text-align:center;font-size:18px;font-weight:800;color:#6b5b95;margin-top:10px}
 
+  /* ---------- bubble ---------- */
+  .bubble-field{
+    position:relative;width:min(760px,100%);height:clamp(360px,56dvh,540px);
+    border:4px solid #3a2e4f;border-radius:36px;overflow:hidden;
+    background:linear-gradient(180deg,#aee3ff,#e3f6ff 70%,#c9f2d8);
+    box-shadow:0 7px 0 rgba(58,46,79,.55);
+  }
+  .bubble{
+    position:absolute;bottom:-140px;border-radius:50%;border:3px solid rgba(255,255,255,.9);
+    padding:0;animation:rise linear forwards;display:grid;place-items:center;
+    box-shadow:inset -8px -10px 18px rgba(255,255,255,.35),inset 8px 10px 18px rgba(255,255,255,.55);
+  }
+  .bubble::after{content:"";position:absolute;top:15%;left:17%;width:27%;height:18%;border-radius:50%;background:rgba(255,255,255,.85);transform:rotate(-24deg)}
+  .bubble .face{pointer-events:none;line-height:1}
+  @keyframes rise{to{transform:translateY(var(--rise,-680px))}}
+  .burst{position:absolute;font-size:46px;pointer-events:none;z-index:3;animation:burstPop .6s ease both}
+  @keyframes burstPop{0%{transform:translate(-50%,-50%) scale(.4);opacity:1}100%{transform:translate(-50%,-95%) scale(1.5);opacity:0}}
+  .pop-count{
+    min-height:66px;padding:10px 30px;border-radius:999px;border:3px solid #3a2e4f;background:#fff;
+    font-family:"ZCOOL KuaiLe","PingFang SC",sans-serif;font-size:28px;letter-spacing:2px;color:#ff5a8a;
+    box-shadow:0 6px 0 #3a2e4f;display:inline-flex;align-items:center;gap:8px;
+  }
+
+  /* ---------- feed & shadow ---------- */
+  .big-animal{
+    font-size:clamp(104px,27vmin,164px);line-height:1.15;background:#fff;
+    border:4px solid #3a2e4f;border-radius:40px;box-shadow:0 7px 0 #3a2e4f;padding:8px 36px;
+  }
+  .big-animal.happy{animation:jump .6s ease 2}
+  .option.emoji-btn{font-size:clamp(62px,15vmin,92px);line-height:1}
+  .option .sil{filter:brightness(0);opacity:.72}
+  .option.correct .sil{filter:none;opacity:1}
+
   /* ---------- celebration ---------- */
   .celebrate{
     position:fixed;inset:0;pointer-events:none;display:none;place-items:center;z-index:50;
@@ -194,13 +235,15 @@
   @keyframes fall{to{transform:translateY(112vh) rotate(560deg);opacity:.9}}
 
   @media (max-width:680px){
-    .cards{grid-template-columns:1fr;align-content:stretch;gap:14px;padding-top:14px}
-    .card{min-height:0;flex-direction:row;justify-content:flex-start;text-align:left;padding:16px 20px;gap:18px}
-    .card .art{height:92px;flex:none;width:122px;overflow:hidden}
-    .card.match .art svg{width:36px;height:36px}
+    .cards{grid-template-columns:repeat(2,1fr);align-content:start;gap:14px;padding-top:14px}
+    .card{min-height:198px;padding:16px 10px 14px;gap:6px}
+    .card .art{height:86px;width:100%;overflow:hidden}
+    .card .name{font-size:25px}
+    .card .sub{font-size:14px}
+    .card.match .art svg{width:40px;height:40px}
     .card.castle .art svg{width:118px;height:auto}
     .card .animals{font-size:34px;white-space:nowrap;letter-spacing:0}
-    .card .nums span{width:32px;height:32px;font-size:18px}
+    .card .nums span{width:30px;height:30px;font-size:17px}
     .hello h1{font-size:40px}
     .pill{padding:8px 14px;font-size:19px}
     .mode-label{font-size:22px}
@@ -252,6 +295,35 @@
         <span>
           <span class="name">搭城堡</span><br>
           <span class="sub">彩色磁力片，随便搭</span>
+        </span>
+      </button>
+      <button class="card bubble-card" data-go="bubble" aria-label="戳泡泡">
+        <span class="art" aria-hidden="true">
+          <span class="mini-bubble bob" style="width:46px;height:46px;background:radial-gradient(circle at 32% 28%,#fff,rgba(255,112,166,.65) 65%)"></span>
+          <span class="mini-bubble bob d1" style="width:72px;height:72px;background:radial-gradient(circle at 32% 28%,#fff,rgba(77,150,255,.6) 65%)"></span>
+          <span class="mini-bubble bob d2" style="width:40px;height:40px;background:radial-gradient(circle at 32% 28%,#fff,rgba(255,201,60,.7) 65%)"></span>
+        </span>
+        <span>
+          <span class="name">戳泡泡</span><br>
+          <span class="sub">点一点，啪！破啦</span>
+        </span>
+      </button>
+      <button class="card feed" data-go="feed" aria-label="喂小动物">
+        <span class="art" aria-hidden="true">
+          <span class="animals">🐰🥕</span>
+        </span>
+        <span>
+          <span class="name">喂小动物</span><br>
+          <span class="sub">它饿啦，想吃什么</span>
+        </span>
+      </button>
+      <button class="card shadow" data-go="shadow" aria-label="影子找朋友">
+        <span class="art" aria-hidden="true">
+          <span class="animals">🐼<span class="silhouette">🐼</span></span>
+        </span>
+        <span>
+          <span class="name">影子朋友</span><br>
+          <span class="sub">谁的影子呀</span>
         </span>
       </button>
     </div>
@@ -310,6 +382,53 @@
       <button class="big-btn blue" id="castleUndo">↩️ 撤销</button>
       <button class="big-btn ghost" id="castleClear">🧹 清空</button>
       <button class="big-btn orange" id="castleDone">🎉 搭好啦！</button>
+    </div>
+  </section>
+
+  <!-- BUBBLE -->
+  <section class="view" id="view-bubble">
+    <div class="prompt"><span>戳泡泡啦 🫧</span></div>
+    <div class="message" id="bubbleMsg" aria-live="polite">点一点泡泡，它就会破哦</div>
+    <div class="stage" style="justify-content:flex-start">
+      <div class="bubble-field" id="bubbleField" aria-label="泡泡池"></div>
+    </div>
+    <div class="controls">
+      <span class="pop-count">🫧 <span id="popCount">0</span> 个</span>
+      <button class="big-btn ghost" id="bubbleRestart">🔄 重新数</button>
+    </div>
+  </section>
+
+  <!-- FEED -->
+  <section class="view" id="view-feed">
+    <div class="prompt">
+      <span id="feedPromptText">它饿啦</span>
+      <button class="speak-btn" id="feedSpeak" aria-label="听一听题目">🔊</button>
+    </div>
+    <div class="message" id="feedMsg" aria-live="polite"></div>
+    <div class="stage">
+      <div class="big-animal" id="feedAnimal" aria-hidden="true">🐰</div>
+      <div class="options" id="feedOptions"></div>
+    </div>
+    <div class="controls">
+      <button class="big-btn ghost" id="feedRestart">🔄 换一只</button>
+      <button class="big-btn green" id="feedNext" hidden>下一只 ▶</button>
+    </div>
+  </section>
+
+  <!-- SHADOW -->
+  <section class="view" id="view-shadow">
+    <div class="prompt">
+      <span id="shadowPromptText">谁的影子呀？</span>
+      <button class="speak-btn" id="shadowSpeak" aria-label="听一听题目">🔊</button>
+    </div>
+    <div class="message" id="shadowMsg" aria-live="polite"></div>
+    <div class="stage">
+      <div class="big-animal" id="shadowAnimal" aria-hidden="true">🐼</div>
+      <div class="options" id="shadowOptions"></div>
+    </div>
+    <div class="controls">
+      <button class="big-btn ghost" id="shadowRestart">🔄 换一题</button>
+      <button class="big-btn green" id="shadowNext" hidden>下一题 ▶</button>
     </div>
   </section>
 </div>
@@ -421,11 +540,11 @@
   }
 
   /* ---------- navigation ---------- */
-  var LABELS = { home:"", match:"🎨 颜色形状", count:"🐰 数小动物", castle:"🏰 搭城堡" };
+  var LABELS = { home:"", match:"🎨 颜色形状", count:"🐰 数小动物", castle:"🏰 搭城堡", bubble:"🫧 戳泡泡", feed:"🥕 喂小动物", shadow:"🐼 影子朋友" };
   var current = "home";
   function go(view){
     current = view;
-    ["home","match","count","castle"].forEach(function(v){
+    ["home","match","count","castle","bubble","feed","shadow"].forEach(function(v){
       $("view-"+v).classList.toggle("active", v===view);
     });
     $("homeBtn").classList.toggle("hidden", view==="home");
@@ -433,6 +552,9 @@
     if(view==="match") newMatch(true);
     if(view==="count") newCount(true);
     if(view==="castle") speak("搭一座城堡吧，先点一块磁力片，再点格子放上去。");
+    if(view==="bubble") startBubbles(); else stopBubbles();
+    if(view==="feed") newFeed(true);
+    if(view==="shadow") newShadow(true);
   }
   document.querySelectorAll("[data-go]").forEach(function(btn){
     btn.addEventListener("click",function(){ ensureAudio(); sndPop(1); go(btn.getAttribute("data-go")); });
@@ -746,6 +868,184 @@
     sndWin(); celebrate("城堡搭好啦！");
     speak("哇，你的城堡好漂亮！");
   });
+
+  /* ================= BUBBLE ================= */
+  var bubbleTimer = null, popped = 0;
+  var BUBBLE_COLORS = ["rgba(255,112,166,.55)","rgba(77,150,255,.5)","rgba(255,201,60,.55)","rgba(63,174,90,.5)","rgba(155,93,229,.5)","rgba(255,140,66,.55)"];
+  var BUBBLE_FACES = ["","","⭐","💛","🌸","🐟","🦋"];
+  function spawnBubble(prefill){
+    var field = $("bubbleField");
+    if(!field || current !== "bubble") return;
+    if(field.querySelectorAll(".bubble").length >= 8) return;
+    var size = 78 + rand(62);
+    var b = document.createElement("button");
+    b.className = "bubble";
+    b.setAttribute("aria-label","泡泡");
+    b.style.width = size+"px"; b.style.height = size+"px";
+    b.style.left = (2 + Math.random()*76)+"%";
+    b.style.background = "radial-gradient(circle at 32% 28%, rgba(255,255,255,.95), "+pick(BUBBLE_COLORS)+" 62%)";
+    var face = pick(BUBBLE_FACES);
+    if(face){
+      b.innerHTML = '<span class="face" aria-hidden="true">'+face+'</span>';
+      b.style.fontSize = Math.round(size*0.42)+"px";
+    }
+    b.style.setProperty("--rise", (-(field.clientHeight + 180))+"px");
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var dur = reduced ? 30 : 6.5 + Math.random()*4;
+    b.style.animationDuration = dur+"s";
+    if(prefill) b.style.animationDelay = (-dur*prefill)+"s";
+    b.addEventListener("click",function(){ popBubble(b); });
+    b.addEventListener("animationend",function(){ b.remove(); });
+    field.appendChild(b);
+  }
+  function popBubble(b){
+    var field = $("bubbleField");
+    var r = b.getBoundingClientRect(), fr = field.getBoundingClientRect();
+    var burst = document.createElement("span");
+    burst.className = "burst";
+    burst.textContent = pick(["⭐","✨","🫧","💛"]);
+    burst.style.left = (r.left - fr.left + r.width/2)+"px";
+    burst.style.top = (r.top - fr.top + r.height/2)+"px";
+    field.appendChild(burst);
+    setTimeout(function(){ burst.remove(); },650);
+    b.remove();
+    popped++;
+    $("popCount").textContent = popped;
+    sndPop(popped % 8);
+    if(popped % 10 === 0){
+      sndWin(); celebrate("戳破 "+popped+" 个啦！");
+      speak("哇，戳破"+popped+"个泡泡啦，太厉害啦！");
+    }else if(popped % 5 === 0){
+      speak("已经戳破"+popped+"个啦！");
+    }
+    spawnBubble();
+  }
+  function startBubbles(){
+    stopBubbles();
+    speak("戳泡泡啦，点一点，泡泡就会破哦！");
+    [0.12,0.34,0.52,0.68,0.24].forEach(function(f){ spawnBubble(f); });
+    bubbleTimer = setInterval(spawnBubble, 1100);
+  }
+  function stopBubbles(){
+    if(bubbleTimer){ clearInterval(bubbleTimer); bubbleTimer = null; }
+  }
+  $("bubbleRestart").addEventListener("click",function(){
+    popped = 0;
+    $("popCount").textContent = "0";
+    sndPop(0);
+    speak("重新开始戳泡泡啦！");
+  });
+
+  /* ================= FEED ================= */
+  var FEED_PAIRS = [
+    {animal:"🐰",name:"小兔子",food:"🥕",foodName:"胡萝卜"},
+    {animal:"🐼",name:"熊猫",food:"🎋",foodName:"竹子"},
+    {animal:"🐵",name:"小猴子",food:"🍌",foodName:"香蕉"},
+    {animal:"🐱",name:"小猫",food:"🐟",foodName:"小鱼"},
+    {animal:"🐶",name:"小狗",food:"🦴",foodName:"骨头"},
+    {animal:"🐷",name:"小猪",food:"🍎",foodName:"苹果"},
+    {animal:"🐭",name:"小老鼠",food:"🧀",foodName:"奶酪"},
+    {animal:"🐻",name:"小熊",food:"🍯",foodName:"蜂蜜"}
+  ];
+  var feedState = null, feedLocked = false;
+  function newFeed(announce){
+    feedLocked = false;
+    $("feedNext").hidden = true;
+    $("feedMsg").textContent = "";
+    $("feedMsg").className = "message";
+    var pair = pick(FEED_PAIRS);
+    var others = shuffle(FEED_PAIRS.filter(function(p){ return p!==pair; })).slice(0,2);
+    feedState = { pair:pair, speak:pair.name+"饿啦，它想吃什么呀？" };
+    $("feedPromptText").textContent = pair.name+"饿啦 🍽️";
+    var big = $("feedAnimal");
+    big.textContent = pair.animal;
+    big.classList.remove("happy");
+    var box = $("feedOptions");
+    box.innerHTML = "";
+    shuffle([pair].concat(others)).forEach(function(p){
+      var b = document.createElement("button");
+      b.className = "option emoji-btn";
+      b.setAttribute("aria-label", p.foodName);
+      b.innerHTML = '<span aria-hidden="true">'+p.food+'</span>';
+      b.addEventListener("click",function(){ chooseFood(b,p); });
+      box.appendChild(b);
+    });
+    if(announce) speak(feedState.speak);
+  }
+  function chooseFood(btn,p){
+    if(feedLocked) return;
+    if(p === feedState.pair){
+      feedLocked = true;
+      btn.classList.add("correct");
+      $("feedAnimal").classList.add("happy");
+      $("feedMsg").textContent = "😋 好好吃，谢谢你！";
+      $("feedMsg").className = "message";
+      $("feedNext").hidden = false;
+      sndWin(); celebrate("吃饱啦！");
+      speak(feedState.pair.name+"吃到"+p.foodName+"啦，"+pick(PRAISE));
+    }else{
+      btn.classList.remove("wiggle"); void btn.offsetWidth; btn.classList.add("wiggle");
+      $("feedMsg").textContent = "它摇摇头，再想想哦 🤔";
+      $("feedMsg").className = "message gentle";
+      sndGentle();
+    }
+  }
+  $("feedSpeak").addEventListener("click",function(){ if(feedState) speak(feedState.speak); });
+  $("feedRestart").addEventListener("click",function(){ sndPop(0); newFeed(true); });
+  $("feedNext").addEventListener("click",function(){ sndPop(2); newFeed(true); });
+
+  /* ================= SHADOW ================= */
+  var SHADOW_ANIMALS = [
+    {emoji:"🐰",name:"小兔子"},{emoji:"🐼",name:"熊猫"},{emoji:"🐱",name:"小猫"},
+    {emoji:"🐶",name:"小狗"},{emoji:"🐸",name:"小青蛙"},{emoji:"🦆",name:"小鸭子"},
+    {emoji:"🐷",name:"小猪"},{emoji:"🦁",name:"狮子"},{emoji:"🐘",name:"大象"},{emoji:"🦒",name:"长颈鹿"}
+  ];
+  var shadowState = null, shadowLocked = false;
+  function newShadow(announce){
+    shadowLocked = false;
+    $("shadowNext").hidden = true;
+    $("shadowMsg").textContent = "";
+    $("shadowMsg").className = "message";
+    var target = pick(SHADOW_ANIMALS);
+    var others = shuffle(SHADOW_ANIMALS.filter(function(a){ return a!==target; })).slice(0,2);
+    shadowState = { target:target, speak:"找一找，"+target.name+"的影子在哪里？" };
+    $("shadowPromptText").textContent = target.name+"的影子在哪里？";
+    var big = $("shadowAnimal");
+    big.textContent = target.emoji;
+    big.classList.remove("happy");
+    var box = $("shadowOptions");
+    box.innerHTML = "";
+    shuffle([target].concat(others)).forEach(function(a){
+      var b = document.createElement("button");
+      b.className = "option emoji-btn";
+      b.setAttribute("aria-label", a.name+"的影子");
+      b.innerHTML = '<span class="sil" aria-hidden="true">'+a.emoji+'</span>';
+      b.addEventListener("click",function(){ chooseShadow(b,a); });
+      box.appendChild(b);
+    });
+    if(announce) speak(shadowState.speak);
+  }
+  function chooseShadow(btn,a){
+    if(shadowLocked) return;
+    if(a === shadowState.target){
+      shadowLocked = true;
+      btn.classList.add("correct");
+      $("shadowAnimal").classList.add("happy");
+      $("shadowMsg").textContent = "🎉 对啦，就是"+a.name+"的影子！";
+      $("shadowMsg").className = "message";
+      $("shadowNext").hidden = false;
+      sndWin(); celebrate();
+      speak("对啦，就是"+a.name+"的影子，"+pick(PRAISE));
+    }else{
+      btn.classList.remove("wiggle"); void btn.offsetWidth; btn.classList.add("wiggle");
+      $("shadowMsg").textContent = "没关系，再看看形状哦 👀";
+      $("shadowMsg").className = "message gentle";
+      sndGentle();
+    }
+  }
+  $("shadowSpeak").addEventListener("click",function(){ if(shadowState) speak(shadowState.speak); });
+  $("shadowRestart").addEventListener("click",function(){ sndPop(0); newShadow(true); });
+  $("shadowNext").addEventListener("click",function(){ sndPop(2); newShadow(true); });
 })();
 </script>
 </body>
