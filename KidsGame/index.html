@@ -67,6 +67,11 @@
   .card.bubble-card{background:linear-gradient(180deg,#fff0f7,#ffd9ec)}
   .card.feed{background:linear-gradient(180deg,#fff6e5,#ffe3b3)}
   .card.shadow{background:linear-gradient(180deg,#f1eaff,#ddd0ff)}
+  .card.bus-card{background:linear-gradient(180deg,#e3f2ff,#bfe0ff);grid-column:1/-1;min-height:170px;flex-direction:row;gap:22px;padding:18px 28px}
+  .card.bus-card .art{height:auto}
+  .card.bus-card .bus-card-text{text-align:left}
+  .passenger-dots{display:flex;gap:5px;justify-content:center;margin-top:6px}
+  .passenger-dots span{width:17px;height:17px;border-radius:50%;border:2.5px solid #3a2e4f;display:inline-block}
   .mini-bubble{border-radius:50%;border:3px solid rgba(58,46,79,.45);display:inline-block}
   .silhouette{filter:brightness(0);opacity:.72}
   .card .animals{font-size:56px;line-height:1;letter-spacing:-6px}
@@ -246,11 +251,99 @@
   .confetti{position:fixed;top:-40px;z-index:49;pointer-events:none;animation:fall linear both}
   @keyframes fall{to{transform:translateY(112vh) rotate(560deg);opacity:.9}}
 
+  /* ---------- bus ---------- */
+  #view-bus .prompt{font-size:clamp(24px,5vw,36px);min-height:52px;margin:2px 0 0}
+  #view-bus .message{min-height:34px;font-size:clamp(17px,4vw,22px)}
+  .bus-stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-height:0;width:100%}
+  .bus-panel{width:min(600px,100%);border:4px solid #3a2e4f;border-radius:26px;box-shadow:0 5px 0 rgba(58,46,79,.5);padding:8px 14px}
+  .queue-panel{background:linear-gradient(180deg,#eef6ff,#dcefff)}
+  .queue-head{display:flex;align-items:center;gap:10px;font-weight:900;font-size:17px;color:#5b4a8a}
+  .queue-head>span:first-child{white-space:nowrap}
+  .queue-head .remain{margin-left:auto;background:#fff;border:3px solid #3a2e4f;border-radius:999px;padding:2px 14px;color:#e03131;white-space:nowrap}
+  .queue-head .front-chip{display:inline-flex;align-items:center;gap:6px;background:#fff;border:3px solid #3a2e4f;border-radius:999px;padding:2px 12px;color:#3a2e4f;white-space:nowrap}
+  .front-chip .dot{width:18px;height:18px;border-radius:50%;border:2.5px solid #3a2e4f;display:inline-block}
+  .queue-track{display:flex;align-items:center;gap:4px;min-height:34px;padding-top:5px;overflow:hidden}
+  .queue-track .pax{flex:none;width:24px;height:24px;border-radius:50%;border:2.5px solid rgba(58,46,79,.65);display:grid;place-items:center;font-size:11px;transition:transform .2s}
+  .queue-track .pax.front{width:31px;height:31px;border:3.5px solid #3a2e4f;box-shadow:0 0 0 3px #ffd93d;font-size:14px}
+  .queue-track .seg-gap{flex:none;width:9px}
+  .queue-track .more{font-weight:900;color:#6b5b95;font-size:18px;white-space:nowrap}
+  .station-panel{background:linear-gradient(180deg,#98a4c4,#7e8cb4);padding:9px 12px}
+  .station-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .station-slot{
+    min-height:84px;border:3px dashed rgba(255,255,255,.85);border-radius:18px;background:rgba(255,255,255,.16);
+    display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+  }
+  .station-slot .slot-label{color:rgba(255,255,255,.85);font-weight:900;font-size:15px;letter-spacing:2px}
+  .parking{
+    width:min(600px,100%);background:linear-gradient(180deg,#aebadd,#93a3cc);
+    border:4px dashed rgba(255,255,255,.95);outline:4px solid #3a2e4f;border-radius:26px;
+    box-shadow:0 6px 0 rgba(58,46,79,.5);padding:9px;
+    display:grid;gap:7px;
+  }
+  .park-cell{
+    aspect-ratio:1/.84;border-radius:15px;background:rgba(255,255,255,.20);
+    display:flex;align-items:center;justify-content:center;position:relative;min-width:0;
+  }
+  .park-cell .cone{font-size:26px;opacity:.75}
+  .car{
+    position:relative;width:96%;height:94%;border:none;background:transparent;padding:0;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    transition:transform .45s ease,opacity .45s ease;
+  }
+  .car svg{width:100%;height:auto;max-height:72%;pointer-events:none;filter:drop-shadow(0 3px 2px rgba(58,46,79,.35))}
+  .car.small svg{width:80%}
+  .car.dir-left svg{transform:scaleX(-1)}
+  .car.dir-down svg{transform:rotate(90deg);width:76%}
+  .car.dir-up svg{transform:rotate(-90deg);width:76%}
+  .car .seats{display:flex;gap:3.5px;pointer-events:none}
+  .car .seat{width:12px;height:12px;border-radius:50%;border:2px solid #3a2e4f;background:rgba(255,255,255,.55)}
+  .car .seat.full{background:#fff;box-shadow:inset 0 0 0 2.5px currentColor}
+  .car.wiggle{animation:wiggle .45s ease}
+  .car.blocker-flash{animation:blockerFlash .8s ease}
+  @keyframes blockerFlash{0%,100%{filter:none}30%,70%{filter:drop-shadow(0 0 9px #ff5a5a) saturate(1.8)}}
+  .car.hint-glow{animation:hintGlow .55s ease-in-out 5}
+  @keyframes hintGlow{50%{transform:scale(1.13);filter:drop-shadow(0 0 13px #ffd93d) drop-shadow(0 0 5px #ffd93d)}}
+  .car.drive-left{transform:translateX(-46px);opacity:0}
+  .car.drive-right{transform:translateX(46px);opacity:0}
+  .car.drive-up{transform:translateY(-40px);opacity:0}
+  .car.drive-down{transform:translateY(40px);opacity:0}
+  .station-car{width:97%;height:96%;cursor:default;animation:arrive .45s ease}
+  @keyframes arrive{0%{transform:translateY(46px) scale(.85);opacity:0}100%{transform:translateY(0) scale(1);opacity:1}}
+  .station-car.boarding{animation:boardBounce .32s ease}
+  @keyframes boardBounce{40%{transform:translateY(-7px) scale(1.05)}}
+  .station-car.depart{transform:translateX(130%);opacity:0}
+  .level-chip{
+    min-height:60px;padding:8px 20px;border-radius:999px;border:3px solid #3a2e4f;background:#fff8db;
+    font-family:"ZCOOL KuaiLe","PingFang SC",sans-serif;font-size:23px;letter-spacing:2px;color:#e69c00;
+    box-shadow:0 6px 0 #3a2e4f;display:inline-flex;align-items:center;
+  }
+  .big-btn.pulse{animation:btnPulse .6s ease-in-out 4}
+  @keyframes btnPulse{50%{transform:scale(1.09);box-shadow:0 6px 0 #3a2e4f,0 0 0 7px rgba(255,217,61,.75)}}
+  #view-bus .controls{padding-top:2px}
   @media (max-width:680px){
-    .cards{grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:14px;padding-top:14px}
-    .card{min-height:198px;padding:16px 10px 14px;gap:6px}
-    .card .art{height:86px;width:100%;overflow:hidden}
-    .card .name{font-size:25px}
+    .card.bus-card{min-height:104px;padding:10px 16px;gap:12px}
+    .card.bus-card .art svg{width:100px;height:auto}
+    .card.bus-card .name{font-size:24px;letter-spacing:1px;white-space:nowrap}
+    .card.bus-card .sub{font-size:13px;white-space:nowrap}
+    .passenger-dots span{width:13px;height:13px}
+    .bus-panel{padding:7px 10px;border-radius:22px}
+    .queue-head{font-size:15px;gap:7px}
+    .queue-head .remain{padding:2px 10px}
+    .queue-track{min-height:31px;gap:3px}
+    .queue-track .pax{width:20px;height:20px;font-size:9px}
+    .queue-track .pax.front{width:27px;height:27px;font-size:12px}
+    .station-slot{min-height:74px}
+    .parking{padding:7px;gap:5px;border-radius:22px}
+    .car .seat{width:10px;height:10px}
+    .level-chip{min-height:54px;font-size:19px;padding:7px 10px;letter-spacing:1px}
+    #view-bus .controls{gap:7px}
+    #view-bus .controls .big-btn{font-size:19px;padding:8px 11px;min-height:54px;white-space:nowrap;letter-spacing:1px}
+  }
+  @media (max-width:680px){
+    .cards{grid-template-columns:repeat(2,minmax(0,1fr));align-content:start;gap:11px;padding-top:10px}
+    .card{min-height:150px;padding:11px 10px 10px;gap:4px}
+    .card .art{height:62px;width:100%;overflow:hidden}
+    .card .name{font-size:24px}
     .card .sub{font-size:14px}
     .card.match .art svg{width:36px;height:36px}
     .card.castle .art svg{width:118px;height:auto}
@@ -343,6 +436,29 @@
         <span>
           <span class="name">影子朋友</span><br>
           <span class="sub">影子翻身也能认出来</span>
+        </span>
+      </button>
+      <button class="card bus-card" data-go="bus" aria-label="小巴士接乘客">
+        <span class="art" aria-hidden="true" style="flex-direction:column">
+          <svg viewBox="0 0 160 84" width="158" height="83" aria-hidden="true">
+            <rect x="6" y="18" width="148" height="46" rx="15" fill="#ff5a5a" stroke="#3a2e4f" stroke-width="4"/>
+            <rect x="18" y="27" width="26" height="17" rx="4" fill="#dff3ff"/>
+            <rect x="52" y="27" width="26" height="17" rx="4" fill="#dff3ff"/>
+            <rect x="86" y="27" width="26" height="17" rx="4" fill="#dff3ff"/>
+            <polygon points="118,36 136,36 136,29 150,41 136,53 136,46 118,46" fill="#fff"/>
+            <circle cx="38" cy="66" r="11" fill="#3a2e4f"/><circle cx="38" cy="66" r="4.5" fill="#fff"/>
+            <circle cx="122" cy="66" r="11" fill="#3a2e4f"/><circle cx="122" cy="66" r="4.5" fill="#fff"/>
+          </svg>
+          <span class="passenger-dots">
+            <span style="background:#ff5a5a"></span><span style="background:#ff5a5a"></span><span style="background:#ff5a5a"></span>
+            <span style="background:#ffc93c"></span><span style="background:#ffc93c"></span>
+            <span style="background:#3fae5a"></span><span style="background:#3fae5a"></span><span style="background:#3fae5a"></span>
+            <span style="background:#4d96ff"></span><span style="background:#4d96ff"></span>
+          </span>
+        </span>
+        <span class="bus-card-text">
+          <span class="name">小巴士接乘客</span><br>
+          <span class="sub">挪挪车，把小乘客都接走 🚌</span>
         </span>
       </button>
     </div>
@@ -450,6 +566,35 @@
     <div class="controls">
       <button class="big-btn ghost" id="shadowRestart">🔄 换一题</button>
       <button class="big-btn green" id="shadowNext" hidden>下一题 ▶</button>
+    </div>
+  </section>
+
+  <!-- BUS -->
+  <section class="view" id="view-bus">
+    <div class="prompt">
+      <span>小巴士接乘客 🚌</span>
+      <button class="speak-btn" id="busSpeak" aria-label="听一听怎么玩">🔊</button>
+    </div>
+    <div class="message" id="busMsg" aria-live="polite">点一点小巴士，把它开到站台</div>
+    <div class="bus-stage">
+      <div class="bus-panel queue-panel" aria-label="乘客队列">
+        <div class="queue-head">
+          <span>🧑‍🤝‍🧑 排队上车</span>
+          <span class="front-chip"><span class="dot" id="busFrontDot"></span><span id="busFrontPrefix">先接</span><span id="busFrontName">红色</span></span>
+          <span class="remain">剩余 <span id="busRemain">0</span> 人</span>
+        </div>
+        <div class="queue-track" id="busQueue"></div>
+      </div>
+      <div class="bus-panel station-panel" aria-label="站台停车位">
+        <div class="station-row" id="busStations"></div>
+      </div>
+      <div class="parking" id="busParking" aria-label="停车场"></div>
+    </div>
+    <div class="controls">
+      <span class="level-chip" id="busLevelChip">第 1 关</span>
+      <button class="big-btn orange" id="busHint">💡 提示</button>
+      <button class="big-btn ghost" id="busRestart">🔄 重来这一关</button>
+      <button class="big-btn green" id="busNext" hidden>下一关 ▶</button>
     </div>
   </section>
 </div>
@@ -571,11 +716,11 @@
   }
 
   /* ---------- navigation ---------- */
-  var LABELS = { home:"", match:"🎨 颜色形状", count:"🐰 数小动物", castle:"🏰 搭城堡", bubble:"🫧 戳泡泡", feed:"🥕 喂小动物", shadow:"🐼 影子朋友" };
+  var LABELS = { home:"", match:"🎨 颜色形状", count:"🐰 数小动物", castle:"🏰 搭城堡", bubble:"🫧 戳泡泡", feed:"🥕 喂小动物", shadow:"🐼 影子朋友", bus:"🚌 接乘客" };
   var current = "home";
   function go(view){
     current = view;
-    ["home","match","count","castle","bubble","feed","shadow"].forEach(function(v){
+    ["home","match","count","castle","bubble","feed","shadow","bus"].forEach(function(v){
       $("view-"+v).classList.toggle("active", v===view);
     });
     $("homeBtn").classList.toggle("hidden", view==="home");
@@ -588,6 +733,7 @@
     if(view==="bubble") startBubbles(); else stopBubbles();
     if(view==="feed") newFeed(true);
     if(view==="shadow") newShadow(true);
+    if(view==="bus") enterBus();
   }
   document.querySelectorAll("[data-go]").forEach(function(btn){
     btn.addEventListener("click",function(){ ensureAudio(); sndPop(1); go(btn.getAttribute("data-go")); });
@@ -1326,6 +1472,450 @@
   $("shadowSpeak").addEventListener("click",function(){ if(shadowState) speak(shadowState.speak); });
   $("shadowRestart").addEventListener("click",function(){ sndPop(0); newShadow(true); });
   $("shadowNext").addEventListener("click",function(){ sndPop(2); newShadow(true); });
+
+  /* ================= BUS: drive cars out, pick up passengers by color ================= */
+  var BUS_COLORS = {
+    red:{name:"红色",hex:"#ff5a5a"}, yellow:{name:"黄色",hex:"#ffc93c"},
+    green:{name:"绿色",hex:"#3fae5a"}, blue:{name:"蓝色",hex:"#4d96ff"},
+    purple:{name:"紫色",hex:"#9b5de5"}, orange:{name:"橙色",hex:"#ff8c42"},
+    pink:{name:"粉色",hex:"#ff70a6"}, cyan:{name:"青色",hex:"#22b8cf"}
+  };
+  var DIR_VEC = { left:[-1,0], right:[1,0], up:[0,-1], down:[0,1] };
+  var DIR_NAME = { left:"向左", right:"向右", up:"向上", down:"向下" };
+  /* Hand-designed levels. Cars: [x, y, direction, color, seats].
+     Queue: [color, count] segments in boarding order. Every level has a
+     known solution: follow the queue colors, each needed car is unblocked
+     once the cars before it in the queue have driven out. */
+  var BUS_LEVELS = [
+    { cols:4, rows:3,
+      cars:[
+        [0,0,"left","red",3],[1,0,"left","yellow",5],[2,0,"left","orange",5],[3,0,"left","green",5],
+        [0,1,"right","red",3],[1,1,"right","pink",3],[2,1,"right","green",3],[3,1,"right","blue",3],
+        [0,2,"down","purple",3],[1,2,"left","cyan",3]
+      ],
+      queue:[["red",3],["blue",3],["yellow",5],["green",3],["purple",3],
+             ["orange",5],["pink",3],["cyan",3],["green",5],["red",3]]
+    },
+    { cols:4, rows:3,
+      cars:[
+        [0,0,"left","red",3],[1,0,"left","green",3],[2,0,"left","pink",3],[3,0,"left","blue",3],
+        [0,1,"right","green",5],[1,1,"right","cyan",5],[2,1,"right","purple",5],[3,1,"right","blue",5],
+        [0,2,"down","yellow",3],[1,2,"left","orange",3],[2,2,"left","red",3],[3,2,"left","yellow",5]
+      ],
+      queue:[["red",2],["blue",5],["yellow",3],["green",3],["purple",5],["orange",3],
+             ["pink",3],["cyan",5],["red",4],["blue",3],["green",5],["yellow",5]]
+    },
+    { cols:5, rows:3,
+      cars:[
+        [0,0,"left","red",5],[1,0,"left","green",5],[2,0,"left","pink",3],[3,0,"left","blue",5],[4,0,"left","purple",5],
+        [0,1,"right","orange",3],[1,1,"right","yellow",5],[2,1,"right","cyan",3],[3,1,"right","purple",3],[4,1,"right","blue",3],
+        [0,2,"down","yellow",3],[1,2,"left","orange",5],[2,2,"left","red",3],[3,2,"left","green",3]
+      ],
+      queue:[["red",5],["blue",2],["yellow",3],["green",5],["purple",3],["orange",5],["pink",3],
+             ["cyan",3],["red",3],["blue",6],["yellow",5],["green",3],["purple",5],["orange",3]]
+    }
+  ];
+  var busState = null, busToken = 0;
+
+  function carSVG(car){
+    var hex = BUS_COLORS[car.color].hex;
+    var wins = car.cap >= 5 ? 4 : 3, winHtml = "";
+    for(var i=0;i<wins;i++){
+      winHtml += '<rect x="'+(14+i*26)+'" y="21" width="20" height="15" rx="4" fill="#dff3ff"/>';
+    }
+    return '<svg viewBox="0 0 120 76" aria-hidden="true">'
+      + '<rect x="4" y="13" width="112" height="45" rx="15" fill="'+hex+'" stroke="#3a2e4f" stroke-width="4"/>'
+      + winHtml
+      + '<polygon points="36,40 70,40 70,33 90,47 70,61 70,54 36,54" fill="#fff" stroke="rgba(58,46,79,.45)" stroke-width="2" stroke-linejoin="round"/>'
+      + '<circle cx="30" cy="60" r="10" fill="#3a2e4f"/><circle cx="30" cy="60" r="4" fill="#fff"/>'
+      + '<circle cx="90" cy="60" r="10" fill="#3a2e4f"/><circle cx="90" cy="60" r="4" fill="#fff"/>'
+      + "</svg>";
+  }
+  function seatsHtml(car){
+    var html = '<span class="seats" aria-hidden="true">';
+    for(var i=0;i<car.cap;i++){
+      html += '<span class="seat'+(i<car.onboard ? " full" : "")+'"></span>';
+    }
+    return html + "</span>";
+  }
+  function carLabel(car){
+    return BUS_COLORS[car.color].name + (car.cap>=5 ? "大巴士" : "小车")
+      + "，箭头" + DIR_NAME[car.dir] + "，装" + car.cap + "人";
+  }
+  function busMsg(text,gentle){
+    $("busMsg").textContent = text;
+    $("busMsg").className = "message" + (gentle ? " gentle" : "");
+  }
+  function frontColor(){
+    return busState && busState.queue.length ? busState.queue[0].color : null;
+  }
+
+  function loadBusLevel(idx,announce){
+    busToken++;
+    var level = BUS_LEVELS[idx];
+    var queue = [];
+    level.queue.forEach(function(seg,segIdx){
+      for(var i=0;i<seg[1];i++) queue.push({ color:seg[0], seg:segIdx });
+    });
+    busState = {
+      levelIdx:idx, cols:level.cols, rows:level.rows, queue:queue,
+      cars:level.cars.map(function(c,i){
+        return { id:i, x:c[0], y:c[1], dir:c[2], color:c[3], cap:c[4],
+                 onboard:0, status:"park", el:null, stationEl:null };
+      }),
+      stations:[null,null,null,null], busy:false, won:false
+    };
+    $("busLevelChip").textContent = "第 " + (idx+1) + " 关";
+    $("busNext").hidden = true;
+    $("busRestart").classList.remove("pulse");
+    renderBusParking();
+    renderBusStations();
+    renderBusQueue();
+    var front = BUS_COLORS[frontColor()].name;
+    busMsg("点一点小巴士，把它开到站台，先接" + front + "小乘客");
+    if(announce){
+      speak("小巴士接乘客，第" + (idx+1) + "关。点一点小巴士，顺着箭头把它开到站台，"
+        + "先接" + front + "小乘客哦。");
+    }
+  }
+  function enterBus(){
+    if(!busState){ loadBusLevel(0,true); return; }
+    if(busState.won){
+      speak("这一关过啦，点下一关继续玩吧。");
+    }else{
+      var front = frontColor();
+      speak("继续接乘客吧，先接" + (front ? BUS_COLORS[front].name : "") + "小乘客。");
+    }
+  }
+  function renderBusParking(){
+    var lot = $("busParking");
+    lot.style.gridTemplateColumns = "repeat(" + busState.cols + ",1fr)";
+    lot.innerHTML = "";
+    for(var y=0;y<busState.rows;y++){
+      for(var x=0;x<busState.cols;x++){
+        var cell = document.createElement("div");
+        cell.className = "park-cell";
+        var car = null;
+        busState.cars.forEach(function(c){ if(c.x===x && c.y===y) car = c; });
+        if(car){
+          var b = document.createElement("button");
+          b.className = "car dir-" + car.dir + (car.cap<5 ? " small" : "");
+          b.style.color = BUS_COLORS[car.color].hex;
+          b.setAttribute("aria-label", carLabel(car));
+          b.setAttribute("data-car-id", car.id);
+          b.setAttribute("data-color", car.color);
+          b.innerHTML = carSVG(car) + seatsHtml(car);
+          (function(c){ b.addEventListener("click",function(){ tapBusCar(c); }); })(car);
+          car.el = b;
+          cell.appendChild(b);
+        }else{
+          cell.innerHTML = '<span class="cone" aria-hidden="true">'
+            + (((x+y)%2) ? "🌲" : "🚧") + "</span>";
+        }
+        lot.appendChild(cell);
+      }
+    }
+  }
+  function renderBusStations(){
+    var row = $("busStations");
+    row.innerHTML = "";
+    for(var i=0;i<4;i++){
+      var slot = document.createElement("div");
+      slot.className = "station-slot";
+      slot.innerHTML = '<span class="slot-label">站台</span>';
+      row.appendChild(slot);
+    }
+  }
+  function renderBusQueue(){
+    var track = $("busQueue");
+    track.innerHTML = "";
+    $("busRemain").textContent = busState.queue.length;
+    var front = frontColor();
+    if(front){
+      $("busFrontDot").style.background = BUS_COLORS[front].hex;
+      $("busFrontPrefix").textContent = "先接";
+      $("busFrontName").textContent = BUS_COLORS[front].name;
+    }else{
+      $("busFrontDot").style.background = "#3fae5a";
+      $("busFrontPrefix").textContent = "";
+      $("busFrontName").textContent = "都上车啦";
+    }
+    var shown = busState.queue.slice(0, window.innerWidth < 680 ? 9 : 15);
+    shown.forEach(function(p,i){
+      if(i>0 && p.seg !== shown[i-1].seg){
+        var gap = document.createElement("span");
+        gap.className = "seg-gap";
+        track.appendChild(gap);
+      }
+      var dot = document.createElement("span");
+      dot.className = "pax" + (i===0 ? " front" : "");
+      dot.style.background = "radial-gradient(circle at 35% 30%, rgba(255,255,255,.85), transparent 48%), "
+        + BUS_COLORS[p.color].hex;
+      dot.setAttribute("aria-hidden","true");
+      track.appendChild(dot);
+    });
+    if(busState.queue.length > shown.length){
+      var more = document.createElement("span");
+      more.className = "more";
+      more.textContent = "…+" + (busState.queue.length - shown.length) + "人";
+      track.appendChild(more);
+    }
+    if(!busState.queue.length){
+      track.innerHTML = '<span class="more">🎉 小乘客都上车啦！</span>';
+    }
+  }
+  function blockerOf(car){
+    var v = DIR_VEC[car.dir], best = null, bestDist = 99;
+    busState.cars.forEach(function(other){
+      if(other === car || other.status !== "park") return;
+      var dx = other.x - car.x, dy = other.y - car.y;
+      var dist = dx*v[0] + dy*v[1];
+      var side = dx*v[1] - dy*v[0];
+      if(dist > 0 && side === 0 && dist < bestDist){ best = other; bestDist = dist; }
+    });
+    return best;
+  }
+  function freeBusCars(){
+    return busState.cars.filter(function(c){
+      return c.status === "park" && !blockerOf(c);
+    });
+  }
+  function stationCars(){
+    return busState.stations.filter(function(id){ return id !== null; })
+      .map(function(id){ return busState.cars[id]; });
+  }
+  function busStuck(){
+    if(!busState || busState.won || !busState.queue.length) return false;
+    if(busState.stations.indexOf(null) !== -1) return false;
+    var front = frontColor();
+    return !stationCars().some(function(c){ return c.color === front && c.onboard < c.cap; });
+  }
+
+  function tapBusCar(car){
+    if(!busState || busState.busy || busState.won || car.status !== "park") return;
+    ensureAudio();
+    var blocker = blockerOf(car);
+    if(blocker){
+      car.el.classList.remove("wiggle"); void car.el.offsetWidth;
+      car.el.classList.add("wiggle");
+      if(blocker.el){
+        blocker.el.classList.remove("blocker-flash"); void blocker.el.offsetWidth;
+        blocker.el.classList.add("blocker-flash");
+      }
+      busMsg("前面有车挡住啦，先把挡路的车开走 🚗", true);
+      sndGentle();
+      speak("前面有车挡住啦，先把挡路的车开走。");
+      return;
+    }
+    var slot = busState.stations.indexOf(null);
+    if(slot === -1){
+      car.el.classList.remove("wiggle"); void car.el.offsetWidth;
+      car.el.classList.add("wiggle");
+      busMsg("站台满啦，等一等，或者重来这一关", true);
+      sndGentle();
+      speak("站台满啦。");
+      if(busStuck()) pulseBusRestart();
+      return;
+    }
+    driveBusCar(car,slot);
+  }
+  function driveBusCar(car,slot){
+    var token = busToken;
+    busState.busy = true;
+    car.status = "moving";
+    car.el.classList.add("drive-" + car.dir);
+    tone(262,0,0.22,"triangle",0.14); tone(392,0.14,0.26,"triangle",0.14);
+    setTimeout(function(){
+      if(token !== busToken) return;
+      car.el.style.visibility = "hidden";
+      car.status = "station";
+      busState.stations[slot] = car.id;
+      var slotEl = $("busStations").children[slot];
+      slotEl.innerHTML = "";
+      var b = document.createElement("button");
+      b.className = "car station-car" + (car.cap<5 ? " small" : "");
+      b.style.color = BUS_COLORS[car.color].hex;
+      b.setAttribute("aria-label", carLabel(car) + "，已经上车" + car.onboard + "人");
+      b.setAttribute("data-station-car", car.id);
+      b.innerHTML = carSVG(car) + seatsHtml(car);
+      b.addEventListener("click",function(){
+        if(busState.busy) return;
+        var left = car.cap - car.onboard;
+        busMsg(BUS_COLORS[car.color].name + (car.cap>=5 ? "大巴士" : "小车")
+          + "已经上车 " + car.onboard + " 人，还差 " + left + " 位");
+        sndPop(car.onboard);
+      });
+      car.stationEl = b;
+      slotEl.appendChild(b);
+      var front = frontColor();
+      if(car.color !== front){
+        busMsg(BUS_COLORS[car.color].name + "小巴士在站台等一等，先接"
+          + BUS_COLORS[front].name + "小乘客");
+      }
+      processBusBoarding(token,function(){
+        busState.busy = false;
+        afterBusAction();
+      });
+    },470);
+  }
+  function refreshStationCar(car){
+    if(!car.stationEl) return;
+    car.stationEl.innerHTML = carSVG(car) + seatsHtml(car);
+    car.stationEl.setAttribute("aria-label",
+      carLabel(car) + "，已经上车" + car.onboard + "人");
+  }
+  function processBusBoarding(token,done){
+    function step(){
+      if(token !== busToken) return;
+      var front = frontColor();
+      if(!front){ done(); return; }
+      var car = null;
+      stationCars().forEach(function(c){
+        if(!car && c.color === front && c.onboard < c.cap) car = c;
+      });
+      if(!car){
+        var partial = null;
+        stationCars().forEach(function(c){
+          if(!partial && c.onboard > 0 && c.onboard < c.cap) partial = c;
+        });
+        if(partial && !busStuck()){
+          busMsg(BUS_COLORS[partial.color].name + "小巴士还差 "
+            + (partial.cap - partial.onboard) + " 位，等下一批"
+            + BUS_COLORS[partial.color].name + "小乘客");
+        }
+        done();
+        return;
+      }
+      busState.queue.shift();
+      car.onboard++;
+      renderBusQueue();
+      refreshStationCar(car);
+      if(car.stationEl){
+        car.stationEl.classList.remove("boarding"); void car.stationEl.offsetWidth;
+        car.stationEl.classList.add("boarding");
+      }
+      busMsg(BUS_COLORS[car.color].name + "小乘客上车啦（"
+        + car.onboard + "/" + car.cap + "）🧑");
+      sndPop(car.onboard - 1);
+      setTimeout(function(){
+        if(token !== busToken) return;
+        if(car.onboard >= car.cap) departBusCar(car,token,step);
+        else step();
+      },310);
+    }
+    step();
+  }
+  function departBusCar(car,token,next){
+    var slot = busState.stations.indexOf(car.id);
+    busMsg("🎉 " + BUS_COLORS[car.color].name + "小巴士装满啦，出发！");
+    addStar();
+    sndWin();
+    speak(BUS_COLORS[car.color].name + "小巴士装满啦，出发！" + pick(PRAISE));
+    if(car.stationEl) car.stationEl.classList.add("depart");
+    setTimeout(function(){
+      if(token !== busToken) return;
+      car.status = "gone";
+      if(slot !== -1){
+        busState.stations[slot] = null;
+        $("busStations").children[slot].innerHTML = '<span class="slot-label">站台</span>';
+      }
+      car.stationEl = null;
+      next();
+    },640);
+  }
+  function pulseBusRestart(){
+    var btn = $("busRestart");
+    btn.classList.remove("pulse"); void btn.offsetWidth;
+    btn.classList.add("pulse");
+    setTimeout(function(){ btn.classList.remove("pulse"); },2600);
+  }
+  function afterBusAction(){
+    if(!busState || busState.won) return;
+    var allGone = busState.cars.every(function(c){ return c.status === "gone"; });
+    if(!busState.queue.length && allGone){
+      busState.won = true;
+      var last = busState.levelIdx >= BUS_LEVELS.length - 1;
+      $("busNext").textContent = last ? "🏆 从第一关再玩" : "下一关 ▶";
+      $("busNext").hidden = false;
+      busMsg(last ? "🏆 三关全部过关，你是接乘客小高手！" : "🎉 过关啦，小乘客都接走啦！");
+      sndWin();
+      celebrate(last ? "全部过关啦！" : "过关啦！");
+      speak(last ? "太厉害啦，三关全部过关！" : "过关啦，小乘客都接走啦，点下一关继续玩。");
+      return;
+    }
+    if(busStuck()){
+      busMsg("站台满啦，没关系，点「重来这一关」再试试 💪", true);
+      sndGentle();
+      speak("站台满啦，没关系，点重来这一关再试试。");
+      pulseBusRestart();
+      return;
+    }
+    var front = frontColor();
+    if(front && $("busMsg").className.indexOf("gentle") === -1
+        && busState.queue.length
+        && !stationCars().some(function(c){ return c.color === front; })){
+      /* keep the boarding / waiting message; nothing extra to say */
+    }
+  }
+  $("busHint").addEventListener("click",function(){
+    if(!busState || busState.busy) return;
+    ensureAudio();
+    if(busState.won){
+      busMsg("这一关过啦，点下一关继续玩吧 🎉");
+      sndPop(2);
+      return;
+    }
+    if(busStuck() || busState.stations.indexOf(null) === -1){
+      busMsg("站台满啦，点「重来这一关」再试试 💪", true);
+      sndGentle();
+      speak("站台满啦，点重来这一关再试试。");
+      pulseBusRestart();
+      return;
+    }
+    var free = freeBusCars();
+    if(!free.length){
+      busMsg("车都被挡住啦，点重来这一关再试试", true);
+      sndGentle();
+      pulseBusRestart();
+      return;
+    }
+    var front = frontColor();
+    var target = null;
+    free.forEach(function(c){ if(!target && c.color === front) target = c; });
+    if(!target){
+      var bestIdx = 999;
+      free.forEach(function(c){
+        var idx = 999;
+        busState.queue.forEach(function(p,i){ if(p.color === c.color && idx === 999) idx = i; });
+        if(idx < bestIdx){ bestIdx = idx; target = c; }
+      });
+    }
+    target.el.classList.remove("hint-glow"); void target.el.offsetWidth;
+    target.el.classList.add("hint-glow");
+    setTimeout(function(){ if(target.el) target.el.classList.remove("hint-glow"); },3000);
+    var name = BUS_COLORS[target.color].name + (target.cap>=5 ? "大巴士" : "小车");
+    busMsg("试试这辆" + name + "，箭头方向没人挡 💡");
+    sndPop(3);
+    speak("试试这辆" + name + "，点一点把它开出来。");
+  });
+  $("busRestart").addEventListener("click",function(){
+    if(!busState) return;
+    sndPop(0);
+    loadBusLevel(busState.levelIdx,true);
+  });
+  $("busNext").addEventListener("click",function(){
+    if(!busState) return;
+    sndPop(2);
+    var next = busState.levelIdx + 1;
+    if(next >= BUS_LEVELS.length) next = 0;
+    loadBusLevel(next,true);
+  });
+  $("busSpeak").addEventListener("click",function(){
+    if(!busState) return;
+    var front = frontColor();
+    speak("点一点小巴士，顺着箭头把它开到站台。颜色一样的小乘客会上车，"
+      + "装满了就出发。" + (front ? "现在先接" + BUS_COLORS[front].name + "小乘客。" : ""));
+  });
 })();
 </script>
 </body>
